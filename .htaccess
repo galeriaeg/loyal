@@ -11,9 +11,13 @@ RewriteRule ^(.\*)$ http://www.multprivate.com.br/$1 [R=301,L]
 
 RewriteRule ^login/?$ index.php [NC,L]
 RewriteRule ^auth/?$ auth.php [NC,L]
+RewriteRule ^logout/?$ logout.php [NC,L]
 RewriteRule ^recuperar-senha/?$ recuperar-senha.php [NC,L]
-RewriteRule ^produto/?$ pages/produto.php [NC,L]
-RewriteRule ^produtos-marca/?$ pages/produtos-marca.php [NC,L]
+
+### PAGINAS PRIVADAS
+
+RewriteRule ^painel/?$ app/cliente/painel.php [NC,L]
+RewriteRule ^perfil/?$ app/cliente/perfil.php [NC,L]
 RewriteRule ^produtos-linha/?$ pages/produtos-linha.php [NC,L]
 RewriteRule ^produtos-mod/?$ pages/produtos-mod.php [NC,L]
 RewriteRule ^busca/?$ pages/busca.php [NC,L]

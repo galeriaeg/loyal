@@ -26,7 +26,7 @@
       </form>
 
     </main>
-    <h5 style="text-align: center;"><a href="login" class="a-primay">Entrar no sistema</a></h5>
+    <h5 style="text-align: center;"><a href="login" class="a-primay">Fazer Login</a></h5>
 
   </div>
 

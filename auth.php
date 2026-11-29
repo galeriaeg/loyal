@@ -17,10 +17,11 @@ if ($email === '' || $senha === '') {
 }
 
 // Busca o usuário pelo e-mail
-$sql = "SELECT id, nome, tipo, senha FROM t_usuario
-        WHERE email = ? AND tipo <> 0 AND status = 'ATIVO'
+$sql = "SELECT tu.id, tc.nome, tu.tipo, tu.senha
+        FROM t_usuario tu
+        INNER JOIN t_cliente tc ON tc.idusuario = tu.id
+        WHERE tu.email = ? AND tu.tipo <> 0 AND tu.status = 'ATIVO'
         LIMIT 1";
-
 $stmt = mysqli_prepare($conn, $sql);
 mysqli_stmt_bind_param($stmt, "s", $email);
 mysqli_stmt_execute($stmt);
@@ -37,10 +38,10 @@ if ($user && hash_equals($user['senha'], sha1($senha))) {
   $_SESSION["tipoUsuarioLogado"] = $user['tipo'];
 
   if ($_SESSION["tipoUsuarioLogado"] == 2) {
-    header("Location: app/cliente/painel.php");
+    header("Location: /loyal/painel");
     exit();
   } else {
-    header("Location: app/estabelecimento/painel.php");
+    header("Location: app/estabelecimento/painel");
     exit();
   }
 }

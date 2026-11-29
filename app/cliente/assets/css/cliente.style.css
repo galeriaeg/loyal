@@ -1,11 +1,15 @@
 body {
   background-color: #ebedf1;
   font-family: Verdana, Geneva, Tahoma, sans-serif;
+  padding: 0;
+  margin: 0;
 }
 
 :root {
   --cor-primaria: #0b57d0;
   --cor-secundaria: #03a9f4;
+  --cor-base: #ccc;
+  --cor-bg: #ebedf1;
 }
 
 h1 {
@@ -25,11 +29,20 @@ h5 {
   margin: 0;
 }
 
-summary {
+label {
+  font-size: 14px !important;
+  color: #999;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.a-primary {
+  text-decoration: none;
+  color: #444;
+}
+.a-primary:hover {
+  text-decoration: none;
   color: var(--cor-primaria);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
 }
 
 /******** MARGIN *********/
@@ -76,7 +89,7 @@ summary {
 }
 .input:hover {
   box-shadow: 0 0 6px #999;
-  border: 1px solid #777;
+  border: 1px solid #8c84fd;
 }
 
 .button {
@@ -88,9 +101,10 @@ summary {
   cursor: pointer;
   padding: 15px 20px;
   border-radius: 5px;
+  transition: 0.3s;
 }
 .button:hover {
-  background: var(--cor-primaria);
+  background: var(--cor-secundaria);
 }
 
 .box-input {
@@ -132,6 +146,7 @@ summary {
 .btn-menu {
   width: 30px;
   float: right;
+  cursor: pointer;
 }
 
 .box-id-user {
@@ -152,7 +167,14 @@ summary {
 }
 
 .card-premio {
-  background-color: #b6ffb8;
+  background: #fffdc4;
+  background: #cfffc7;
+  background: radial-gradient(
+    circle,
+    rgba(207, 255, 199, 1) 0%,
+    rgba(185, 255, 171, 1) 78%
+  );
+  border: 1px solid #abe4ac;
   background-size: cover;
   padding: 10px;
   color: #06800b;
@@ -162,7 +184,6 @@ summary {
   display: flex;
   align-items: center;
   justify-content: center;
-  /*background-image: url("../img/bg-premio.png");*/
   font-weight: 600;
 }
 
@@ -229,15 +250,36 @@ summary {
 }
 
 .item-box {
-  background-color: #f3f4f6;
-  border: 1px solid #d1d5db;
+  background-color: #d2ffc8; /*#f3f4f6;*/
+  border: 1px solid #abdf9f; /*#d1d5db;*/
   border-radius: 6px;
   padding: 6px;
   text-align: center;
   font-family: sans-serif;
 }
+.item-box:hover {
+  background-color: #bbf1af; /*#d1d5db;*/
+}
 
 .ib-check {
   background-color: #c5f3c6 !important;
   border: 1px solid #8bc58d !important;
+}
+
+.modalmenu {
+  display: block;
+  position: absolute;
+  top: 64px;
+  font-size: 0.8rem;
+  min-width: 397px;
+  box-sizing: border-box;
+  text-align: right;
+}
+.modalmenu a {
+  padding: 10px 8px;
+  background-color: #d8e3f4;
+  display: inline-block;
+  width: 100px;
+  text-align: center;
+  border: 1px solid var(--cor-bg);
 }

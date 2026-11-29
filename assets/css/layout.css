@@ -71,7 +71,7 @@ label {
 }
 .input:hover {
   box-shadow: 0 0 6px #ccc;
-  border: 1px solid #777;
+  border: 1px solid #8c84fd;
 }
 
 .button {
@@ -83,6 +83,7 @@ label {
   cursor: pointer;
   padding: 12px 20px;
   border-radius: 5px;
+  transition: 0.3s;
 }
 .button:hover {
   background-color: blue;

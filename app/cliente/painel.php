@@ -8,7 +8,7 @@ require_once __DIR__ . '/dao/cliente.dao.php';
 
 $estab = buscarEstabelecimento($conn, $usuarioLogado);
 $cliente = buscarCliente($conn, $usuarioLogado);
-$cartao = buscarCartao($conn, $usuarioLogado);
+$cartao  = $cliente ? buscarCartao($conn, $cliente['id']) : null;
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -16,28 +16,30 @@ $cartao = buscarCartao($conn, $usuarioLogado);
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../assets/css/reset.css" />
-  <link rel="stylesheet" href="./assets/css/cliente.style.css" />
-  <script src="./assets/js/cliente.js"></script>
+  <link rel="stylesheet" href="app/cliente/assets/css/reset.css" />
+  <link rel="stylesheet" href="app/cliente/assets/css/cliente.style.css" />
+  <script src="app/cliente/assets/js/cliente.js"></script>
   <title>Loyal</title>
 </head>
 
 <body>
 
   <div class="content">
+
     <header class="coltop mb">
       <h4><?= htmlspecialchars($estab['estabelecimento']) ?></h4>
-      <a href="../../logout.php">
-        <img src="assets/img/btn-bars-mob.png" class="btn-menu" alt="btn-menu" />
-      </a>
+      <img src="app/cliente/assets/img/btn-bars-mob.png" class="btn-menu" id="btnmenu" onclick="expandirMenu();" alt="btn-menu" />
+      <div id="menu-modal" style="display: none;" class="modalmenu">
+        <a href="/loyal/perfil" class="a-primary">Perfil</a><br />
+        <a href="/loyal/logout" class="a-primary">Sair</a>
+      </div>
     </header>
-
 
     <main class="colmain">
 
       <div class="col12 mb">
-        <div class="box-id-user">ID:<?= $cartao['id']; ?></div>
-        <img src="assets/img/<?= htmlspecialchars($cliente['foto']) ?>" class="img-user" alt="usuario" />
+        <div class="box-id-user">ID:<?= $cliente['id'] ?></div>
+        <img src="app/cliente/assets/img/<?= htmlspecialchars($cliente['foto']) ?>" class="img-user" alt="usuario" />
       </div>
 
       <!-- CLIENTE -->
@@ -54,21 +56,26 @@ $cartao = buscarCartao($conn, $usuarioLogado);
 
       <!-- CARD CARTÃO -->
       <section class="col12">
-        <div class="card" onclick="expandir();" style="cursor:pointer;">
+        <div class="card" onclick="expandirCartao();" style="cursor:pointer;">
           <div style="cursor:pointer;display: flex; align-items: center;justify-content: space-between;">
             <h5><strong>Cartão fidelidade:</strong></h5>
-            <img src="./assets/img/seta.svg" alt="seta" id="icon" class="icon-arrow" />
+            <img src="app/cliente/assets/img/seta.svg" alt="seta" id="icon" class="icon-arrow" />
           </div>
 
           <!-- dias -->
           <div style="display:none" id="details" class="mt">
+            <?php
+            // Bloquei se não existir cartao
+            if (!$cartao) {
+              echo  "Você não possui um cartão de fidelidade.";
+              exit();
+            }
+            ?>
             <span class="tag-status"><?= htmlspecialchars($cartao['status']) ?></span>
-            <span class="tag-id-card">Cod: <?= htmlspecialchars($cartao['id']) ?></span>
+            <span class="tag-id-card">Nº: <?= htmlspecialchars($cartao['numcartao']) ?></span>
             <br />
             Início: <?= htmlspecialchars($cartao['dtinicio']) ?><br />
-            Fim: ****
-
-            <?= htmlspecialchars($cartao['metaconsumo']) ?>
+            Fim: <?= htmlspecialchars($cartao['dtfim']) ?>
             <div id="container" class="grid-container mt-p">
               <?php
               $i = 1;
@@ -86,9 +93,9 @@ $cartao = buscarCartao($conn, $usuarioLogado);
       <!-- CARD PREMIO -->
       <section class="col12 mt" style="display: none;">
         <div class="card-premio">
-          <img src="./assets/img/icon-premio.png" class="icon-premio" alt="premio" />
+          <img src="app/cliente/assets/img/icon-premio.png" class="icon-premio" alt="premio" />
           PRÊMIO ADQUIRIDO
-          <img src="./assets/img/icon-premio.png" style="transform: scaleX(-1);" class="icon-premio" alt="premio" />
+          <img src="app/cliente/assets/img/icon-premio.png" style="transform: scaleX(-1);" class="icon-premio" alt="premio" />
         </div>
       </section>
 
