@@ -39,7 +39,12 @@ $cartao  = $cliente ? buscarCartao($conn, $cliente['id']) : null;
 
       <div class="col12 mb">
         <div class="box-id-user">ID:<?= $cliente['id'] ?></div>
-        <img src="app/cliente/assets/img/<?= htmlspecialchars($cliente['foto']) ?>" class="img-user" alt="usuario" />
+        <?php
+        $srcFoto = !empty($cliente['foto'])
+          ? 'app/cliente/files/' . htmlspecialchars($cliente['foto'], ENT_QUOTES, 'UTF-8')
+          : 'app/cliente//assets/img/no-user.png';
+        ?>
+        <img src="<?= $srcFoto ?>" class="img-user" alt="usuario" />
       </div>
 
       <!-- CLIENTE -->
