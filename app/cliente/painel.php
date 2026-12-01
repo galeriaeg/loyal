@@ -1,14 +1,6 @@
 <?php
 include "../session.php";
 $usuarioLogado = $_SESSION["idUsuarioLogado"];
-
-require_once __DIR__ . '/dao/estabelecimento.dao.php';
-require_once __DIR__ . '/dao/cartao.dao.php';
-require_once __DIR__ . '/dao/cliente.dao.php';
-
-$estab = buscarEstabelecimento($conn, $usuarioLogado);
-$cliente = buscarCliente($conn, $usuarioLogado);
-$cartao  = $cliente ? buscarCartao($conn, $cliente['id']) : null;
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -27,7 +19,7 @@ $cartao  = $cliente ? buscarCartao($conn, $cliente['id']) : null;
   <div class="content">
 
     <header class="coltop mb">
-      <h4><?= htmlspecialchars($estab['estabelecimento']) ?></h4>
+      <h4 id="estab-nome"></h4>
       <img src="app/cliente/assets/img/btn-bars-mob.png" class="btn-menu" id="btnmenu" onclick="expandirMenu();" alt="btn-menu" />
       <div id="menu-modal" style="display: none;" class="modalmenu">
         <a href="/loyal/perfil" class="a-primary">Perfil</a><br />
@@ -38,13 +30,8 @@ $cartao  = $cliente ? buscarCartao($conn, $cliente['id']) : null;
     <main class="colmain">
 
       <div class="col12 mb">
-        <div class="box-id-user">ID:<?= $cliente['id'] ?></div>
-        <?php
-        $srcFoto = !empty($cliente['foto'])
-          ? 'app/cliente/files/' . htmlspecialchars($cliente['foto'], ENT_QUOTES, 'UTF-8')
-          : 'app/cliente//assets/img/no-user.png';
-        ?>
-        <img src="<?= $srcFoto ?>" class="img-user" alt="usuario" />
+        <div class="box-id-user">ID: <span id="idcliente"></span></div>
+        <img src="" class="img-user" id="fotocliente" alt="usuario" />
       </div>
 
       <!-- CLIENTE -->
@@ -52,9 +39,9 @@ $cartao  = $cliente ? buscarCartao($conn, $cliente['id']) : null;
         <div class="card">
           <h5><strong class="">Cliente:</strong></h5>
           <div class="mt-p">
-            <?= htmlspecialchars($cliente['nome']) ?><br />
-            <?= htmlspecialchars($cliente['email']) ?><br />
-            <?= htmlspecialchars($cliente['cel']) ?>
+            <span id="nomecliente"></span><br />
+            <span id="emailcliente"></span><br />
+            <span id="celcliente"></span>
           </div>
         </div>
       </section>
@@ -71,25 +58,20 @@ $cartao  = $cliente ? buscarCartao($conn, $cliente['id']) : null;
           <div style="display:none" id="details" class="mt">
             <?php
             // Bloquei se não existir cartao
-            if (!$cartao) {
+            /*if (!$cartao) {
               echo  "Você não possui um cartão de fidelidade.";
               exit();
-            }
+            }*/
             ?>
-            <span class="tag-status"><?= htmlspecialchars($cartao['status']) ?></span>
-            <span class="tag-id-card">Nº: <?= htmlspecialchars($cartao['numcartao']) ?></span>
+            <span class="tag-status"><span id="statuscartao"></span></span>
+            <span class="tag-id-card">Nº: <span id="numcartao"></span></span>
             <br />
-            Início: <?= htmlspecialchars($cartao['dtinicio']) ?><br />
-            Fim: <?= htmlspecialchars($cartao['dtfim']) ?>
-            <div id="container" class="grid-container mt-p">
-              <?php
-              $i = 1;
-              while ($i <= ($cartao['metaconsumo'])) {
-                echo "<div class='item-box'>$i</div>";
-                $i++;
-              }
-              ?>
-            </div>
+            Início: <span id="dtinicio"></span><br />
+            Fim: <span id="dtfim"></span>
+
+            <div id="alertacartao" class="alertErro"></div>
+
+            <div id="diascartao" class="grid-container mt-p"></div>
 
           </div>
         </div>
@@ -112,7 +94,16 @@ $cartao  = $cliente ? buscarCartao($conn, $cliente['id']) : null;
 
 
   </div>
-  <?php $conn->close(); ?>
+
+  <script src="app/cliente/assets/js/buscarestabelecimento.js"></script>
+  <script src="app/cliente/assets/js/buscarcliente.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const cliente = await buscarCliente();
+      exibeClienteEmPainel(cliente);
+    });
+  </script>
+  <script src="/loyal/app/cliente/assets/js/buscarcartao.js"></script>
 </body>
 
 </html>

@@ -3,6 +3,7 @@
 require_once dirname(__DIR__, 2) . '../../config/conexao.php';
 
 //==== Buscar cliente ====
+/*
 function buscarCliente(mysqli $conn, int $idCliente): ?array
 {
   $sql = "SELECT * FROM t_cliente WHERE id = ? LIMIT 1";
@@ -14,8 +15,10 @@ function buscarCliente(mysqli $conn, int $idCliente): ?array
 
   return $clienteDados ?: null; // null se não existir
 }
+*/
 
 //==== Salvar cliente ====
+/*
 function salvarCliente(mysqli $conn, int $id, string $nome, string $email, string $cel, ?array $arquivoFoto = null, string $pastaDestino = 'app/cliente/assets/img'): bool
 {
   $nome = trim($nome);
@@ -71,9 +74,10 @@ function salvarCliente(mysqli $conn, int $id, string $nome, string $email, strin
   return $ok;
   reload();
 }
-
+*/
 
 //==== Remover Foto ====
+/*
 function removerFoto(mysqli $conn, int $id): bool
 {
   if ($id <= 0) {
@@ -101,3 +105,4 @@ function removerFoto(mysqli $conn, int $id): bool
 
   return (bool)$ok;
 }
+*/

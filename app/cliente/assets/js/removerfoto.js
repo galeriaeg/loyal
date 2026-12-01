@@ -1,10 +1,12 @@
-async function removerFotoCliente(foto) {
+async function removerFotoCliente() {
+  const fotocliente = document.getElementById("foto").value;
+
   if (!confirm("Deseja remover sua foto?")) return;
 
   const fd = new FormData();
-  fd.append("foto", foto);
+  fd.append("foto", fotocliente);
 
-  const resp = await fetch("/loyal/app/cliente/dao/removerfoto.php", {
+  const resp = await fetch("/loyal/app/cliente/dao/removerfoto.dao.php", {
     method: "POST",
     body: fd,
   });

@@ -147,6 +147,7 @@ label {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  border-radius: 0 0 10px 10px;
 }
 
 .colmain {
@@ -258,7 +259,7 @@ label {
 }
 
 .imganexo {
-  width: 170px;
+  width: 120px;
   display: block;
   border-radius: 8px;
 }
@@ -304,13 +305,31 @@ label {
   width: 100px;
   text-align: center;
   border: 1px solid var(--cor-bg);
+  box-shadow: 0 4px 6px #ccc;
 }
 
 .area-foto {
-  display: flex;
+  display: block;
   align-items: self-start;
 }
 
 .area-foto button {
   margin-left: 10px;
+}
+
+.bloco-foto-bd {
+  width: 100%;
+  background-color: #eee;
+}
+
+/**** ALERTAS ****/
+.alertErro {
+  background-color: #ffd6d3;
+  color: #d30e00;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  margin-top: 10px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
 }

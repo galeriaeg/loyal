@@ -110,11 +110,12 @@ function resetarAnexo(inputId, previewId) {
 
 // MOSTRA ALERTA APOS SALVAR
 function mostrarAlerta() {
-  alert("opa deu");
+  alert("Salvo com sucesso.");
   window.location.href = "./perfil";
 }
 
 //==== REMOVER FOTO ====
+/*
 async function removerFoto(foto) {
   const fd = new FormData();
   fd.append("foto", foto);
@@ -132,3 +133,4 @@ async function removerFoto(foto) {
     return;
   }
 }
+  */
