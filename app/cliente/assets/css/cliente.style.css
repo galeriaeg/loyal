@@ -30,7 +30,7 @@ h5 {
 }
 
 label {
-  font-size: 14px !important;
+  font-size: 0.8rem !important;
   color: #999;
   margin-bottom: 5px;
   display: block;
@@ -284,6 +284,11 @@ label {
   background-color: #bbf1af; /*#d1d5db;*/
 }
 
+.validado {
+  background-color: #dbdbdb !important;
+  border: 1px solid #c1c1c1 !important;
+}
+
 .ib-check {
   background-color: #c5f3c6 !important;
   border: 1px solid #8bc58d !important;
@@ -319,7 +324,9 @@ label {
 
 .bloco-foto-bd {
   width: 100%;
-  background-color: #eee;
+  background-color: #f3f3f3;
+  padding: 5px;
+  box-sizing: border-box;
 }
 
 /**** ALERTAS ****/

@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="./assets/css/reset.css" />
   <link rel="stylesheet" href="./assets/css/layout.css" />
+  <script src="./assets/js/login.js"></script>
   <title>Loyal</title>
 </head>
 
@@ -21,6 +22,17 @@
 
     <main>
       <form action="auth" method="POST">
+
+        <div class="alertErro" id="alertErro" style="display:none">Login ou Senha incorretos. <span onclick="fazLogin();">&#10006;</span></div>
+        <?php
+        @$aut = $_GET['aut'];
+        if ($aut == 'false') {
+          echo "<script>";
+          echo "document.getElementById('alertErro').style.display='flex';";
+          echo "</script>";
+        }
+        ?>
+
         <div class="col12 mb">
           <label for="email">E-mail</label>
           <input type="email" id="email" required name="email" class="input" />

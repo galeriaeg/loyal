@@ -41,16 +41,16 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
             <h5 class="mb"><strong class="">Perfil:</strong></h5>
 
             <label for="nome">Nome</label>
-            <input type="text" class="input mb-p" id="nome" name="nome" value="" />
+            <input type="text" required class="input mb-p" id="nome" name="nome" value="" />
 
             <label for="email">E-mail</label>
-            <input type="text" class="input mb-p" id="email" name="email" value="" />
+            <input type="email" required class="input mb-p" id="email" name="email" value="" />
 
             <label for="cel">Celular</label>
-            <input type="text" class="input mb-p" name="cel" value="" />
+            <input type="text" required class="input mb-p" name="cel" value="" />
 
             <label for="anexo">Foto</label>
-            <div id="area-foto" class="area-foto">
+            <div id="area-foto" required class="area-foto">
 
               <div id="bloco-foto-bd" class="bloco-foto-bd">
                 <img src="" alt="anexobd" id="anexobd" class="imganexo" />

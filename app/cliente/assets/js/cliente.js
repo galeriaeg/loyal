@@ -113,24 +113,3 @@ function mostrarAlerta() {
   alert("Salvo com sucesso.");
   window.location.href = "./perfil";
 }
-
-//==== REMOVER FOTO ====
-/*
-async function removerFoto(foto) {
-  const fd = new FormData();
-  fd.append("foto", foto);
-
-  const res = await fetch("app/cliente/dao/removerfoto.php", {
-    method: "POST",
-    body: fd,
-  });
-  const data = await res.json();
-
-  console.log(data);
-
-  if (!data.sucesso) {
-    alert("Erro ao remover foto");
-    return;
-  }
-}
-  */

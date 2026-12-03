@@ -13,7 +13,7 @@
   <div class="content">
     <header>
       <div class="col12"><img src="assets/img/logo.png" alt="logo" class="logoEst" /></div>
-      <h1>Recuperar senha</h1><br />
+      <h1 class="mb mt">Recuperar senha</h1><br />
     </header>
     <main>
 

@@ -10,7 +10,7 @@ $arq   = $_FILES['anexopre'] ?? null;
 $foto  = null;
 
 if ($id <= 0 || $nome === '') {
-  echo json_encode(['sucesso' => false, 'mensagem' => 'Informe o nome.']);
+  echo json_encode(['sucesso' => false, 'mensagem' => 'Informe o nome-.']);
   exit();
 }
 

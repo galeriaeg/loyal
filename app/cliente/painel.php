@@ -56,13 +56,6 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
 
           <!-- dias -->
           <div style="display:none" id="details" class="mt">
-            <?php
-            // Bloquei se não existir cartao
-            /*if (!$cartao) {
-              echo  "Você não possui um cartão de fidelidade.";
-              exit();
-            }*/
-            ?>
             <span class="tag-status"><span id="statuscartao"></span></span>
             <span class="tag-id-card">Nº: <span id="numcartao"></span></span>
             <br />
