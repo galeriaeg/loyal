@@ -13,5 +13,8 @@ async function solicitarValidacao() {
       ? "Validação solicitada."
       : data.mensagem || "Erro ao solicitar validação.",
   );
+  if (data.sucesso) {
+    window.location.reload();
+  }
   return data.sucesso;
 }
