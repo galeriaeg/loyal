@@ -275,18 +275,27 @@ label {
 .item-box {
   background-color: #d2ffc8; /*#f3f4f6;*/
   border: 1px solid #abdf9f; /*#d1d5db;*/
+  color: #20810a;
   border-radius: 6px;
   padding: 6px;
   text-align: center;
   font-family: sans-serif;
 }
-.item-box:hover {
-  background-color: #bbf1af; /*#d1d5db;*/
+/*.item-box:hover {
+  background-color: #bbf1af;
 }
+*/
 
 .validado {
-  background-color: #dbdbdb !important;
-  border: 1px solid #c1c1c1 !important;
+  background-color: #ebedf1 !important;
+  border: 1px solid #d9d5d5 !important;
+  color: #888;
+}
+
+.pendente {
+  background-color: #ffe37c !important;
+  border: 1px solid #dfcc87 !important;
+  color: #555;
 }
 
 .ib-check {

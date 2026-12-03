@@ -25,9 +25,15 @@ async function buscarCartao() {
   } else {
     document.getElementById("alertacartao")?.remove();
   }
+
   const cartao = data.cartao;
+
   const consumosValidados = Array.isArray(data.consumos_validados)
     ? data.consumos_validados
+    : [];
+
+  const consumosPendentes = Array.isArray(data.consumos_pendentes)
+    ? data.consumos_pendentes
     : [];
 
   // Mostra dados na tela
@@ -38,11 +44,17 @@ async function buscarCartao() {
 
   // Renderiza os dias do cartão
   for (let i = 1; i <= cartao.metaconsumo; i++) {
-    const idConsumo = consumosValidados[i - 1];
-    if (idConsumo) {
-      dias.innerHTML += `<div onclick="abreConsumo(${Number(idConsumo)});" class="item-box validado">${i}</div>`;
+    const idValidado = consumosValidados[i - 1];
+    const idPendente = consumosPendentes[i - 1 - consumosValidados.length];
+
+    if (idValidado) {
+      dias.innerHTML += `<div onclick="abreConsumo(${Number(idValidado)});" class="item-box validado">${i}</div>`;
+    } else if (idPendente) {
+      dias.innerHTML += `<div class="item-box pendente">${i}</div>`;
+      //dias.innerHTML += `<div onclick="abreConsumo();" class="item-box pendente">${i}</div>`;
     } else {
-      dias.innerHTML += `<div onclick="solicitaValidacao();" class="item-box">${i}</div>`;
+      dias.innerHTML += `<div class="item-box">${i}</div>`;
+      //dias.innerHTML += `<div onclick="solicitarValidacao(${Number(cartao.id)});" class="item-box">${i}</div>`;
     }
   }
 }
@@ -56,7 +68,6 @@ function abreConsumo(el) {
 }
 
 // SOLICITA VALIDAÇÃO DE CONSUMO
-function solicitaValidacao(el) {
-  if (!el) return;
-  window.location.href = "consumo?id=" + el;
+function solicitaValidacao(e) {
+  solicitarValidacao(e);
 }

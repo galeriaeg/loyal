@@ -65,8 +65,27 @@ while ($row = mysqli_fetch_assoc($resConsumos)) {
   $idsValidados[] = (int) $row['id'];
 }
 
+$sqlPendentes = "
+SELECT id
+FROM t_consumo
+WHERE idcartao = ?
+  AND status = 'PENDENTE'
+ORDER BY id ASC
+";
+
+$stmtPendentes = mysqli_prepare($conn, $sqlPendentes);
+mysqli_stmt_bind_param($stmtPendentes, "i", $idCartao);
+mysqli_stmt_execute($stmtPendentes);
+$resPendentes = mysqli_stmt_get_result($stmtPendentes);
+
+$idsPendentes = [];
+while ($row = mysqli_fetch_assoc($resPendentes)) {
+  $idsPendentes[] = (int) $row['id'];
+}
+
 echo json_encode([
   'sucesso' => true,
   'cartao' => $cartao,
-  'consumos_validados' => $idsValidados
+  'consumos_validados' => $idsValidados,
+  'consumos_pendentes' => $idsPendentes
 ]);

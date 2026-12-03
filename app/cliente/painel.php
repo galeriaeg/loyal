@@ -80,7 +80,7 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
       </section>
 
       <div class="col12 mt">
-        <input class="button" type="submit" value="Solicitar Validação" />
+        <button class="button" onclick="solicitarValidacao();">Solicitar Validação</button>
       </div>
 
     </main>
@@ -96,6 +96,7 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
       exibeClienteEmPainel(cliente);
     });
   </script>
+  <script src="/loyal/app/cliente/assets/js/solicitarvalidacao.js"></script>
   <script src="/loyal/app/cliente/assets/js/buscarcartao.js"></script>
 </body>
 
