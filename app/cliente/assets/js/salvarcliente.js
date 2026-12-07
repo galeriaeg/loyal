@@ -11,8 +11,9 @@ function posSalvarCliente(data) {
     }
   }
 
-  if (typeof mostrarAlerta === "function") {
-    mostrarAlerta();
+  if (data.sucesso) {
+    alert("Cliente salvo com sucesso.");
+    window.location.href = "./perfil";
   } else if (data.mensagem) {
     alert(data.mensagem);
   }

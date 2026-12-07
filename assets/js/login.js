@@ -1,4 +1,4 @@
-function fazLogin() {
+function fecharAlerta() {
   const alerta = document.getElementById("alertErro");
   alerta.remove();
   if (window.location.search.includes("aut=false")) {

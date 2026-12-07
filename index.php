@@ -17,13 +17,13 @@
       <div class="col12">
         <img src="assets/img/logo.png" alt="logo" class="logoEst" />
       </div>
-      <h1 class="mb mt">Login123</h1>
+      <h1 class="mb mt">Login</h1>
     </header>
 
     <main>
       <form action="auth" method="POST">
 
-        <div class="alertErro" id="alertErro" style="display:none">Login ou Senha incorretos. <span onclick="fazLogin();">&#10006;</span></div>
+        <div class="alertErro" id="alertErro" style="display:none">Login ou Senha incorretos. <span onclick="fecharAlerta();">&#10006;</span></div>
         <?php
         @$aut = $_GET['aut'];
         if ($aut == 'false') {
@@ -47,7 +47,9 @@
       </form>
     </main>
 
-    <h5 style="text-align: center;"><a href="recuperar-senha" class="a-primay">Recuperar senha</a></h5>
+    <h5 style="text-align: center;" class="mb"><a href="recuperar-senha" class="a-primay">Recuperar senha</a></h5>
+
+    <h5 style="text-align: center;"><a href="cadastro" class="a-primay">Criar Conta</a></h5>
 
   </div>
 </body>

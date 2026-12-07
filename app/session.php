@@ -11,7 +11,7 @@ session_start();
 if (!isset($_SESSION['idUsuarioLogado']) || !isset($_SESSION['tipoUsuarioLogado'])) {
   session_unset();
   session_destroy();
-  header("Location: ../../index.php?err=sim");
+  header("Location: ../index.php?err=sim");
   exit();
 } else {
   //echo "conectado";

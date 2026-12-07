@@ -36,6 +36,10 @@ label {
   display: block;
 }
 
+.label {
+  color: #999;
+}
+
 .a-primary {
   text-decoration: none;
   color: #444;
@@ -176,7 +180,7 @@ label {
 
 .card {
   padding: 10px 12px;
-  background-color: #fff;
+  background-color: #f6f7f9;
   color: #444;
   border-radius: 6px;
   line-height: 22px;
@@ -202,6 +206,18 @@ label {
   align-items: center;
   justify-content: center;
   font-weight: 600;
+}
+
+.box-dia {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 5px solid #fff;
+  color: #03a9f4;
+  border-radius: 15%;
+  font-size: larger;
 }
 
 .tag-status {

@@ -1,6 +1,7 @@
 <?php
 session_start();
 header('Content-Type: application/json; charset=utf-8');
+
 require_once dirname(__DIR__, 3) . '/config/conexao.php';
 
 $id = (int) ($_SESSION['idUsuarioLogado'] ?? 0);
@@ -14,6 +15,7 @@ if ($id <= 0) {
   exit;
 }
 
+// Consulta cartão
 $sqlCartao = "
 SELECT
   c.*,
@@ -30,7 +32,6 @@ WHERE c.idcliente = (
 GROUP BY c.id
 LIMIT 1
 ";
-
 $stmt = mysqli_prepare($conn, $sqlCartao);
 mysqli_stmt_bind_param($stmt, "i", $id);
 mysqli_stmt_execute($stmt);
@@ -47,6 +48,7 @@ if (!$cartao) {
 
 $idCartao = (int) $cartao['id'];
 
+// Consumos validados
 $sqlConsumos = "
 SELECT id
 FROM t_consumo
@@ -54,7 +56,6 @@ WHERE idcartao = ?
   AND status = 'VALIDADO'
 ORDER BY id ASC
 ";
-
 $stmtConsumos = mysqli_prepare($conn, $sqlConsumos);
 mysqli_stmt_bind_param($stmtConsumos, "i", $idCartao);
 mysqli_stmt_execute($stmtConsumos);
@@ -65,6 +66,7 @@ while ($row = mysqli_fetch_assoc($resConsumos)) {
   $idsValidados[] = (int) $row['id'];
 }
 
+// Consumos Pendentes
 $sqlPendentes = "
 SELECT id
 FROM t_consumo
@@ -72,7 +74,6 @@ WHERE idcartao = ?
   AND status = 'PENDENTE'
 ORDER BY id ASC
 ";
-
 $stmtPendentes = mysqli_prepare($conn, $sqlPendentes);
 mysqli_stmt_bind_param($stmtPendentes, "i", $idCartao);
 mysqli_stmt_execute($stmtPendentes);

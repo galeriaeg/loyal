@@ -48,7 +48,7 @@ async function buscarCartao() {
     const idPendente = consumosPendentes[i - 1 - consumosValidados.length];
 
     if (idValidado) {
-      dias.innerHTML += `<div onclick="abreConsumo(${Number(idValidado)});" class="item-box validado">${i}</div>`;
+      dias.innerHTML += `<div onclick="abreConsumo(${Number(idValidado)}, ${i});" class="item-box validado">${i}</div>`;
     } else if (idPendente) {
       dias.innerHTML += `<div class="item-box pendente">${i}</div>`;
       //dias.innerHTML += `<div onclick="abreConsumo();" class="item-box pendente">${i}</div>`;
@@ -62,10 +62,15 @@ async function buscarCartao() {
 document.addEventListener("DOMContentLoaded", buscarCartao);
 
 // CONSULTA CONSUMO
+function abreConsumo(id, dia) {
+  if (!id) return;
+  window.location.href = "/loyal/consumo?id=" + id + "&dia=" + dia;
+}
+/*
 function abreConsumo(el) {
   if (!el) return;
-  window.location.href = "consumo?id=" + el;
-}
+  window.location.href = "/loyal/consumo?id=" + el;
+}*/
 
 // SOLICITA VALIDAÇÃO DE CONSUMO
 function solicitaValidacao(e) {

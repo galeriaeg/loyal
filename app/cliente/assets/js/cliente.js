@@ -14,6 +14,7 @@ function expandirCartao() {
   }
 }
 
+//Expandir menu
 function expandirMenu() {
   const el = document.getElementById("menu-modal");
   const btmenu = document.getElementById("btnmenu");
@@ -27,6 +28,7 @@ function expandirMenu() {
   }
 }
 
+//Mostrar preview do anexo
 function mostrarPreview(input, previewId) {
   const preview = document.getElementById(previewId);
   const file = input.files && input.files[0];
@@ -34,7 +36,7 @@ function mostrarPreview(input, previewId) {
   preview.style.display = file ? "block" : "none";
 }
 
-// CROP
+// Cortar anexo
 let cropper = null;
 function iniciarCrop(input, previewId) {
   const img = document.getElementById(previewId);
@@ -66,6 +68,7 @@ function iniciarCrop(input, previewId) {
   });
 }
 
+//Aplicar crop no preview
 function aplicarCrop(inputId, previewId) {
   if (!cropper) return;
 
@@ -90,6 +93,7 @@ function aplicarCrop(inputId, previewId) {
   });
 }
 
+//Limpar preview do anexo
 function resetarAnexo(inputId, previewId) {
   const input = document.getElementById(inputId);
   const img = document.getElementById(previewId);
@@ -108,8 +112,6 @@ function resetarAnexo(inputId, previewId) {
   if (btnReset) btnReset.style.display = "none";
 }
 
-// MOSTRA ALERTA APOS SALVAR
-function mostrarAlerta() {
-  alert("Salvo com sucesso.");
-  window.location.href = "./perfil";
+function voltar() {
+  history.back();
 }
