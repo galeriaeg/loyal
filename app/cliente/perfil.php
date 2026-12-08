@@ -21,21 +21,21 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
 
   <div class="content">
 
-    <header class="coltop mb">
+    <header class="coltop">
       <h4 id="estab-nome"></h4>
       <img src="app/cliente/assets/img/btn-bars-mob.png" class="btn-menu" id="btnmenu" onclick="expandirMenu();" alt="btn-menu" />
-      <div id="menu-modal" style="display: none;" class="modalmenu">
-        <a href="/loyal/painel" class="a-primary">Início</a><br />
-        <a href="/loyal/logout" class="a-primary">Sair</a>
-      </div>
     </header>
+    <nav id="menu-modal" style="display: none;" class="modalmenu">
+      <a href="/loyal/painel" class="a-primary">Início</a><br />
+      <a href="/loyal/logout" class="a-primary">Sair</a>
+    </nav>
 
     <main class="colmain">
 
       <!-- CLIENTE -->
       <form action="" id="form-cliente" method="POST" enctype="multipart/form-data">
 
-        <section class="col12 mb">
+        <section class="col12 mb mt">
           <div class="card">
 
             <h5 class="mb"><strong class="">Perfil:</strong></h5>

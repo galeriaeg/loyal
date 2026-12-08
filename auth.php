@@ -46,5 +46,5 @@ if ($user && hash_equals($user['senha'], sha1($senha))) {
   }
 }
 
-header("Location: index.php?aut=false");
+header("Location: login?aut=false");
 exit();

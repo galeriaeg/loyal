@@ -8,13 +8,21 @@
   <link rel="stylesheet" href="./assets/css/layout.css" />
   <script src="./assets/js/login.js"></script>
   <title>Loyal</title>
+  <?php
+  @$aut = $_GET['aut'];
+  if ((!empty($aut)) && ($aut == 'false')) {
+    $msg = "Login ou Senha incorretos.";
+  } else {
+    $msg = "Erro inesperado.";
+  }
+  ?>
 </head>
 
 <body>
   <div class="content">
 
     <header>
-      <div class="col12">
+      <div class="col12 mb">
         <img src="assets/img/logo.png" alt="logo" class="logoEst" />
       </div>
       <h1 class="mb mt">Login</h1>
@@ -23,10 +31,10 @@
     <main>
       <form action="auth" method="POST">
 
-        <div class="alertErro" id="alertErro" style="display:none">Login ou Senha incorretos. <span onclick="fecharAlerta();">&#10006;</span></div>
+        <div class="alertErro" id="alertErro" style="display:none"><?php echo $msg; ?> <span onclick="fecharAlerta();">&#10006;</span></div>
         <?php
         @$aut = $_GET['aut'];
-        if ($aut == 'false') {
+        if ($aut == 'false' || $aut == 'erro') {
           echo "<script>";
           echo "document.getElementById('alertErro').style.display='flex';";
           echo "</script>";
@@ -39,6 +47,7 @@
         </div>
         <div class="col12 mb">
           <label for="senha">Senha</label>
+          <img src="./assets/img/icon-senha-off.png" class="icon-pass" id="icon-pass" onclick="mostrarEscondeSenha()" alt="iconeSenhaOff" />
           <input type="password" id="senha" required name="senha" class="input" />
         </div>
         <div class="col12 mb">

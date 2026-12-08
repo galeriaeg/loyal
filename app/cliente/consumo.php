@@ -17,19 +17,19 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
 <body>
 
   <div class="content">
-    <header class="coltop mb">
+    <header class="coltop">
       <h4 id="estab-nome"></h4>
       <img src="app/cliente/assets/img/btn-bars-mob.png" class="btn-menu" id="btnmenu" onclick="expandirMenu();" alt="btn-menu" />
-      <div id="menu-modal" style="display: none;" class="modalmenu">
-        <a href="/loyal/painel" class="a-primary">Início</a><br />
-        <a href="/loyal/perfil" class="a-primary">Perfil</a><br />
-        <a href="/loyal/logout" class="a-primary">Sair</a>
-      </div>
     </header>
+    <nav id="menu-modal" style="display: none;" class="modalmenu">
+      <a href="/loyal/painel" class="a-primary">Início</a><br />
+      <a href="/loyal/perfil" class="a-primary">Perfil</a><br />
+      <a href="/loyal/logout" class="a-primary">Sair</a>
+    </nav>
 
     <main class="colmain">
 
-      <section class="col12 mb">
+      <section class="col12 mb mt">
         <span class="box-dia" id="diaconsumo"></span>
       </section>
 

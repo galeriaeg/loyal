@@ -18,18 +18,18 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
 
   <div class="content">
 
-    <header class="coltop mb">
+    <header class="coltop">
       <h4 id="estab-nome"></h4>
       <img src="app/cliente/assets/img/btn-bars-mob.png" class="btn-menu" id="btnmenu" onclick="expandirMenu();" alt="btn-menu" />
-      <div id="menu-modal" style="display: none;" class="modalmenu">
-        <a href="/loyal/perfil" class="a-primary">Perfil</a><br />
-        <a href="/loyal/logout" class="a-primary">Sair</a>
-      </div>
     </header>
+    <nav id="menu-modal" style="display: none;" class="modalmenu">
+      <a href="/loyal/perfil" class="a-primary">Perfil</a><br />
+      <a href="/loyal/logout" class="a-primary">Sair</a>
+    </nav>
 
     <main class="colmain">
 
-      <div class="col12 mb">
+      <div class="col12 mb mt">
         <div class="box-id-user">ID: <span id="idcliente"></span></div>
         <img src="" class="img-user" id="fotocliente" alt="usuario" />
       </div>
@@ -56,16 +56,17 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
 
           <!-- dias -->
           <div style="display:none" id="details" class="mt">
-            <span class="tag-status"><span id="statuscartao"></span></span>
-            <span class="tag-id-card">Nº: <span id="numcartao"></span></span>
-            <br />
-            Início: <span id="dtinicio"></span><br />
-            Fim: <span id="dtfim"></span>
+
+            <div id="blocoSemCartao">
+              <span class="tag-status"><span id="statuscartao"></span></span>
+              <span class="tag-id-card">Nº: <span id="numcartao"></span></span>
+              <br />
+              Início: <span id="dtinicio"></span><br />
+              Fim: <span id="dtfim"></span>
+            </div>
 
             <div id="alertacartao" class="alertErro"></div>
-
             <div id="diascartao" class="grid-container mt-p"></div>
-
           </div>
         </div>
       </section>

@@ -12,12 +12,12 @@
 <body>
   <div class="content">
     <header>
-      <div class="col12"><img src="assets/img/logo.png" alt="logo" class="logoEst" /></div>
+      <div class="col12 mb"><img src="assets/img/logo.png" alt="logo" class="logoEst" /></div>
       <h1 class="mb mt">Cadastro</h1><br />
     </header>
     <main>
 
-      <form>
+      <form action="cadastra-cliente" method="POST">
         <div class="col12 mb">
           <label for="nome">Nome</label>
           <input type="text" id="nome" required name="nome" class="input" />

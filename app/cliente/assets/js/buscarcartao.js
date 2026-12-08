@@ -18,6 +18,8 @@ async function buscarCartao() {
 
   if (!data.sucesso) {
     status.textContent = "Sem cartão";
+    document.getElementById("blocoSemCartao").remove();
+
     num.textContent = "-";
     document.getElementById("alertacartao").innerHTML =
       icone + " Você não possui cartão fidelidade";
