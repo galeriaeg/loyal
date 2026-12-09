@@ -17,7 +17,7 @@
     </header>
     <main>
 
-      <form action="cadastra-cliente" method="POST">
+      <form action="cadastra-cliente" id="formCadastro" method="POST">
         <div class="col12 mb">
           <label for="nome">Nome</label>
           <input type="text" id="nome" required name="nome" class="input" />
@@ -37,7 +37,7 @@
     <h5 style="text-align: center;"><a href="login" class="a-primay">Fazer Login</a></h5>
 
   </div>
-
+  <script src="./assets/js/cadastro.js"></script>
 </body>
 
 </html>

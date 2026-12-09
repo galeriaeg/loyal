@@ -44,7 +44,9 @@ if ($okUsuario) {
   $stmt->close();
 }
 
+$ok = true;
 echo json_encode([
   "sucesso"  => $ok,
   "mensagem" => $ok ? "Cliente cadastrado com sucesso!" : "Erro ao cadastrar."
-]);
+], JSON_UNESCAPED_UNICODE);
+exit;

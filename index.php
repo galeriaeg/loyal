@@ -10,6 +10,7 @@
   <title>Loyal</title>
   <?php
   @$aut = $_GET['aut'];
+  @$cadastro = $_GET['cadastro'];
   if ((!empty($aut)) && ($aut == 'false')) {
     $msg = "Login ou Senha incorretos.";
   } else {
@@ -39,8 +40,12 @@
           echo "document.getElementById('alertErro').style.display='flex';";
           echo "</script>";
         }
+        if ($cadastro == 'true') {
+          echo "<script>";
+          echo "document.getElementById('alertErro').style.display='flex';";
+          echo "</script>";
+        }
         ?>
-
         <div class="col12 mb">
           <label for="email">E-mail</label>
           <input type="email" id="email" required name="email" class="input" />
