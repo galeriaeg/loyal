@@ -25,10 +25,16 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
       <h4 id="estab-nome"></h4>
       <img src="app/cliente/assets/img/btn-bars-mob.png" class="btn-menu" id="btnmenu" onclick="expandirMenu();" alt="btn-menu" />
     </header>
-    <nav id="menu-modal" style="display: none;" class="modalmenu">
-      <a href="/loyal/painel" class="a-primary">Início</a><br />
-      <a href="/loyal/logout" class="a-primary">Sair</a>
-    </nav>
+
+    <nav id="menu-modal" style="display: none;" class="modalmenu"></nav>
+    <script>
+      fetch("app/cliente/components/menu.php")
+        .then(r => r.text())
+        .then(html => {
+          document.getElementById("menu-modal").innerHTML = html;
+        });
+    </script>
+
 
     <main class="colmain">
 
@@ -54,7 +60,7 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
 
               <div id="bloco-foto-bd" class="bloco-foto-bd">
                 <img src="" alt="anexobd" id="anexobd" class="imganexo" />
-                <button type="button" class="button-p" id="btn-remover-foto" onclick="removerFotoCliente()">Remover</button>
+                <button type="button" class="button-p" id="btn-remover-foto" onclick="removerFotoCliente()">&#128938; Remover</button>
               </div>
 
               <input type="file" id="anexo" class="input" name="anexopre" accept="image/*" onchange="iniciarCrop(this, 'preview')" />
@@ -74,6 +80,7 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
         <div class="col12 mt">
           <input class="button" type="submit" value="Salvar" />
         </div>
+
       </form>
     </main>
   </div>

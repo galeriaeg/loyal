@@ -8,7 +8,8 @@ body {
 :root {
   --cor-primaria: #0b57d0;
   --cor-secundaria: #03a9f4;
-  --cor-base: #ccc;
+  --cor-base: #d7dce5;
+  --cor-baseOn: #999;
   --cor-bg: #ebedf1;
 }
 
@@ -111,6 +112,22 @@ label {
   background: var(--cor-secundaria);
 }
 
+.buttonSec {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--cor-base);
+  color: #444;
+  border: 0;
+  cursor: pointer;
+  padding: 15px 20px;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+.buttonSec:hover {
+  background: var(--cor-baseOn);
+  color: #fff;
+}
+
 .button-p {
   width: auto;
   box-sizing: border-box;
@@ -145,7 +162,7 @@ label {
 .coltop {
   width: 100%;
   box-sizing: border-box;
-  padding: 4%;
+  padding: 4% 5%;
   background-color: #fff;
   color: var(--cor-primaria);
   display: flex;
@@ -155,7 +172,7 @@ label {
 }
 
 .colmain {
-  width: 95%;
+  width: 90%;
   margin: 0 auto;
 }
 

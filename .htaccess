@@ -21,6 +21,7 @@ RewriteRule ^cadastra-cliente/?$ cadastra-cliente.php [NC,L]
 RewriteRule ^painel/?$ app/cliente/painel.php [NC,L]
 RewriteRule ^perfil/?$ app/cliente/perfil.php [NC,L]
 RewriteRule ^consumo/?$ app/cliente/consumo.php [NC,L]
+RewriteRule ^mudarsenha/?$ app/cliente/mudarsenha.php [NC,L]
 
 RewriteRule ^produtos-mod/?$ pages/produtos-mod.php [NC,L]
 RewriteRule ^busca/?$ pages/busca.php [NC,L]

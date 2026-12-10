@@ -1,0 +1,24 @@
+document.getElementById("form-senha").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const senha = document.getElementById("senha").value.trim();
+  const senhaNovamente = document.getElementById("senhaNovamente").value.trim();
+
+  if (senha !== senhaNovamente) {
+    console.log("As senhas não conferem.");
+    return alert("As senhas não conferem.");
+  }
+
+  const res = await fetch("/loyal/app/cliente/dao/mudarsenha.dao.php", {
+    method: "POST",
+    body: new FormData(e.target),
+  });
+
+  const data = await res.json();
+  console.log("Senhas alterada.");
+  alert(data.sucesso ? "Senha alterada!" : "Erro ao alterar senha.");
+
+  if (data.sucesso) {
+    window.location.href = "./painel";
+  }
+});

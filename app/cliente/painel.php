@@ -22,10 +22,15 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
       <h4 id="estab-nome"></h4>
       <img src="app/cliente/assets/img/btn-bars-mob.png" class="btn-menu" id="btnmenu" onclick="expandirMenu();" alt="btn-menu" />
     </header>
-    <nav id="menu-modal" style="display: none;" class="modalmenu">
-      <a href="/loyal/perfil" class="a-primary">Perfil</a><br />
-      <a href="/loyal/logout" class="a-primary">Sair</a>
-    </nav>
+
+    <nav id="menu-modal" style="display: none;" class="modalmenu"></nav>
+    <script>
+      fetch("app/cliente/components/menu.php")
+        .then(r => r.text())
+        .then(html => {
+          document.getElementById("menu-modal").innerHTML = html;
+        });
+    </script>
 
     <main class="colmain">
 

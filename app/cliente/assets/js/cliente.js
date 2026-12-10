@@ -112,6 +112,10 @@ function resetarAnexo(inputId, previewId) {
   if (btnReset) btnReset.style.display = "none";
 }
 
-function voltar() {
-  history.back();
+function consumoVoltar() {
+  window.location.href = "/loyal/painel";
+}
+
+function mudarsenhaVoltar() {
+  window.location.href = "/loyal/painel";
 }

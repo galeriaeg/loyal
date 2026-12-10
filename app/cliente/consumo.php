@@ -21,11 +21,15 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
       <h4 id="estab-nome"></h4>
       <img src="app/cliente/assets/img/btn-bars-mob.png" class="btn-menu" id="btnmenu" onclick="expandirMenu();" alt="btn-menu" />
     </header>
-    <nav id="menu-modal" style="display: none;" class="modalmenu">
-      <a href="/loyal/painel" class="a-primary">Início</a><br />
-      <a href="/loyal/perfil" class="a-primary">Perfil</a><br />
-      <a href="/loyal/logout" class="a-primary">Sair</a>
-    </nav>
+
+    <nav id="menu-modal" style="display: none;" class="modalmenu"></nav>
+    <script>
+      fetch("app/cliente/components/menu.php")
+        .then(r => r.text())
+        .then(html => {
+          document.getElementById("menu-modal").innerHTML = html;
+        });
+    </script>
 
     <main class="colmain">
 
@@ -59,7 +63,7 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
       </section>
 
       <div class="col12 mt">
-        <input class="button" type="submit" onclick="voltar();" value="Voltar" />
+        <button class="buttonSec" onclick="consumoVoltar();">&#129128; Voltar</button>
       </div>
 
     </main>
