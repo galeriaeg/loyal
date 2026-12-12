@@ -53,7 +53,7 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
             <input type="email" required class="input mb-p" id="email" name="email" value="" />
 
             <label for="cel">Celular</label>
-            <input type="text" required class="input mb-p" name="cel" value="" />
+            <input type="text" id="cel" required class="input mb-p" maxlength="12" onkeyup="addMaskTel(this)" placeholder="00-000000000" name="cel" value="" />
 
             <label for="anexo">Foto</label>
             <div id="area-foto" required class="area-foto">
@@ -64,7 +64,7 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
               </div>
 
               <input type="file" id="anexo" class="input" name="anexopre" accept="image/*" onchange="iniciarCrop(this, 'preview')" />
-              <button type="button" class="button-p mt-p" id="btn-cortar" onclick="aplicarCrop('anexo', 'preview')" style="display: none;">Cortar Imagem</button>
+              <button type="button" class="button-p mt-p" id="btn-cortar" onclick="aplicarCrop('anexo', 'preview')" style="display: none;">&#9984; Cortar Imagem</button>
               <button type="button" class="button-p mt-p" id="btn-reset" onclick="resetarAnexo('anexo', 'preview')" style="display: none;">Limpar</button>
               <div class="mt-p" style="background-color: #eee;">
                 <img id="preview" style="display: none; margin: 0 auto; max-width: 200px;" />

@@ -11,7 +11,6 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
   <link rel="stylesheet" href="app/cliente/assets/css/reset.css" />
   <link rel="stylesheet" href="app/cliente/assets/css/cliente.style.css" />
   <script src="app/cliente/assets/js/cliente.js"></script>
-  <script src="app/cliente/assets/js/salvarsenha.js"></script>
   <title>Loyal</title>
 </head>
 
@@ -66,12 +65,6 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
   <script src="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.js"></script>
   <script src="app/cliente/assets/js/buscarestabelecimento.js"></script>
   <script src="app/cliente/assets/js/mudarsenha.js"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", async () => {
-      const cliente = await buscarCliente();
-      exibeClienteEmPerfil(cliente);
-    });
-  </script>
 </body>
 
 </html>

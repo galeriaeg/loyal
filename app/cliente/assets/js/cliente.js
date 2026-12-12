@@ -119,3 +119,11 @@ function consumoVoltar() {
 function mudarsenhaVoltar() {
   window.location.href = "/loyal/painel";
 }
+
+// ADD MASCARA TELEFONE
+function addMaskTel(input) {
+  if (!input) return;
+
+  const v = input.value.replace(/\D/g, "").slice(0, 11);
+  input.value = v.replace(/^(\d{2})(\d)/, "$1-$2");
+}

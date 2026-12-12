@@ -6,6 +6,8 @@ document.getElementById("form-senha").addEventListener("submit", async (e) => {
 
   if (senha !== senhaNovamente) {
     console.log("As senhas não conferem.");
+    document.getElementById("senhaNovamente").value = "";
+    document.getElementById("senha").value = "";
     return alert("As senhas não conferem.");
   }
 

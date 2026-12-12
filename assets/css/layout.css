@@ -159,6 +159,18 @@ label {
 }
 
 .alertSucess {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #cdffce;
+  border: 1px solid #bad3ba;
+  border-radius: 5px;
+  color: #4f6f50;
+  padding: 10px;
+  margin: 20px 0;
+  font-size: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 .alertInfo {
 }

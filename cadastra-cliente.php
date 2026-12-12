@@ -27,7 +27,10 @@ if ($stmt->num_rows > 0) {
 $stmt->close();
 
 $hash = sha1($senha);
+//variaveis de controle
 $ok = false;
+$okCliente = false;
+$okUsuario = false;
 
 // Insere em t_usuario
 $stmt = $conn->prepare("INSERT INTO t_usuario (email, senha, tipo, idestabelecimento, status) VALUES (?, ?, 2, 1, 'INATIVO' )");
@@ -40,11 +43,48 @@ $stmt->close();
 if ($okUsuario) {
   $stmt = $conn->prepare("INSERT INTO t_cliente (idusuario, nome, email, cel, foto) VALUES (?, ?, ?, '', '')");
   $stmt->bind_param("iss", $idUsuario, $nome, $email);
+  $okCliente = $stmt->execute();
+  $stmt->close();
+}
+
+// Insere Token temporario
+$tokenHash = "";
+if ($okCliente) {
+  $tokenHash = sha1(random_bytes(32)); // 64 caracteres hexadecimais aleatórios
+  $hoje = date('d/m/Y H:i:s');
+  $stmt = $conn->prepare("INSERT INTO t_token (idusuario, token, dttoken, dtvalidacao, ativo) VALUES (?, ?, ?, ?, 'NAO')");
+  $stmt->bind_param("iss", $idUsuario, $tokenHash, $hoje);
   $ok = $stmt->execute();
   $stmt->close();
 }
 
-$ok = true;
+
+
+//===== ENVIA EMAIL COM TOKEN ====
+if ($okCliente && $idUsuario > 0) {
+
+  $config = require __DIR__ . '/config/config.smtp.php';
+
+  ini_set('SMTP', $config['smtp_host']);
+  ini_set('smtp_port', $config['smtp_port']);
+  ini_set('sendmail_from', $config['de']);
+
+  $link = "http://localhost/loyal/validar-token.php?tkn=" . $tokenHash;
+  $assunto = "Bem vindo ao MyMenu";
+  $body = "
+    <h2>Bem-vindo ao MyMenu!</h2>
+    <p>Para concluir o seu cadastro, clique no botão abaixo para validar o seu e-mail.</p>
+    <p><a href='$link'>Validar</a></p>
+  ";
+
+  $headers  = "MIME-Version: 1.0\r\n";
+  $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
+  $headers .= "From: {$config['de']}\r\n";
+
+  @mail($email, $assunto, $body, $headers); // Envia
+}
+//==== ENVIA EMAIL COM TOKEN ====
+
 echo json_encode([
   "sucesso"  => $ok,
   "mensagem" => $ok ? "Cliente cadastrado com sucesso!" : "Erro ao cadastrar."
