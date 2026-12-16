@@ -33,4 +33,13 @@ $stmt = mysqli_prepare($conn, "UPDATE t_cliente SET nome = ?, email = ?, cel = ?
 mysqli_stmt_bind_param($stmt, "ssssi", $nome, $email, $cel, $foto, $id);
 $ok = mysqli_stmt_execute($stmt);
 
+// se atualizou t_cliente, atualiza o email em t_usuario
+if ($ok) {
+  $stmtUsuario = mysqli_prepare($conn, "UPDATE t_usuario SET email = ? WHERE id = ?");
+  mysqli_stmt_bind_param($stmtUsuario, "si", $email, $id);
+  $ok = mysqli_stmt_execute($stmtUsuario);
+  mysqli_stmt_close($stmtUsuario);
+}
+
+
 echo json_encode(['sucesso' => $ok, 'foto' => $foto]);

@@ -9,23 +9,35 @@ $senha = $_POST["senha"] ?? "";
 $nome = mb_strtoupper(trim($nome), 'UTF-8');
 
 // Valida dados
-if (!$nome || !filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($senha, "UTF-8") < 8) {
+if (!$nome || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
   echo json_encode(["sucesso" => false, "mensagem" => "Dados inválidos."]);
   exit;
 }
 
-// verifica se usuário já existe na base
-$stmt = $conn->prepare("SELECT tu.id, tu.email FROM t_usuario AS tu, t_cliente AS tc WHERE tu.email = ? AND tu.email = tc.email LIMIT 1");
-$stmt->bind_param("s", $email);
-$stmt->execute();
-$stmt->store_result();
-
-// retorno em json se ja existir
-if ($stmt->num_rows > 0) {
-  echo json_encode(["sucesso" => false, "mensagem" => "E-mail já cadastrado."]);
+// Valida senha
+if (mb_strlen($senha, "UTF-8") < 8) {
+  echo json_encode(["sucesso" => false, "mensagem" => "A senha deve ter no mínimo 8 caracteres."], JSON_UNESCAPED_UNICODE);
   exit;
 }
+
+// verifica se usuário já existe na base
+// verifica se o e-mail já existe em t_usuario OU em t_cliente
+$stmt = $conn->prepare(
+  "SELECT email FROM t_usuario WHERE TRIM(email) = ?
+   UNION
+   SELECT email FROM t_cliente WHERE TRIM(email) = ?"
+);
+$stmt->bind_param("ss", $email, $email);
+$stmt->execute();
+$stmt->store_result();
+$existe = $stmt->num_rows > 0;
 $stmt->close();
+
+// retorno em json se ja existir
+if ($existe) {
+  echo json_encode(["sucesso" => false, "mensagem" => "E-mail já cadastrado."], JSON_UNESCAPED_UNICODE);
+  exit;
+}
 
 $hash = sha1($senha);
 //variaveis de controle
@@ -39,6 +51,12 @@ $stmt->bind_param("ss", $email, $hash);
 $okUsuario = $stmt->execute();
 $idUsuario = $conn->insert_id; // id gerado em t_usuario
 $stmt->close();
+
+// retorno em json se email ja existir na base
+if ($existe) {
+  echo json_encode(["sucesso" => false, "mensagem" => "E-mail já cadastrado."], JSON_UNESCAPED_UNICODE);
+  exit;
+}
 
 // Insere em t_cliente
 if ($okUsuario) {

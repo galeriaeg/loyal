@@ -35,12 +35,13 @@ document.addEventListener("DOMContentLoaded", function () {
     })
       .then((res) => res.json())
       .then((resposta) => {
-        // alert(resposta.mensagem); Mensagem vem do back
-
         if (resposta.sucesso === true) {
+          //alert(resposta.mensagem); //Mensagem vem do back
+          console.log(resposta.mensagem); // sucesso: só no console
           form.reset();
           window.location.href = "./cadastro-confirma";
         } else {
+          alert(resposta.mensagem); // erro: exibe na tela
           setBotaoAguarde(false);
         }
       })
