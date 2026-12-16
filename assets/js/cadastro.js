@@ -6,10 +6,28 @@ document.addEventListener("DOMContentLoaded", function () {
     'input[type="submit"], button[type="submit"]',
   );
 
+  // Guarda o texto original do botão para restaurar se precisar
+  const textoOriginal = botao
+    ? botao.tagName === "INPUT"
+      ? botao.value
+      : botao.textContent
+    : "";
+
+  function setBotaoAguarde(aguardando) {
+    if (!botao) return;
+    botao.disabled = aguardando;
+
+    const novoTexto = aguardando ? "Aguarde..." : textoOriginal;
+    if (botao.tagName === "INPUT") {
+      botao.value = novoTexto;
+    } else {
+      botao.textContent = novoTexto;
+    }
+  }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-
-    if (botao) botao.disabled = true;
+    setBotaoAguarde(true);
 
     fetch(form.action, {
       method: form.method || "POST",
@@ -17,17 +35,35 @@ document.addEventListener("DOMContentLoaded", function () {
     })
       .then((res) => res.json())
       .then((resposta) => {
-        alert(resposta.mensagem);
+        // alert(resposta.mensagem); Mensagem vem do back
 
         if (resposta.sucesso === true) {
-          window.location.href = "./cadastro";
-        } else if (botao) {
-          botao.disabled = false;
+          form.reset();
+          window.location.href = "./cadastro-confirma";
+        } else {
+          setBotaoAguarde(false);
         }
       })
       .catch(() => {
         alert("Erro ao cadastrar.");
-        if (botao) botao.disabled = false;
+        setBotaoAguarde(false);
       });
   });
 });
+
+// Mostra e esconde senha
+function mostrarEscondeSenha() {
+  const flg = document.getElementById("icon-pass");
+  const img = document.getElementById("icon-pass");
+  const inputsenha = document.getElementById("senha");
+
+  if (flg.alt == "iconeSenhaOff") {
+    img.src = "./assets/img/icon-senha-on.png";
+    flg.alt = "iconeSenhaOn";
+    inputsenha.type = "text";
+  } else {
+    img.src = "./assets/img/icon-senha-off.png";
+    flg.alt = "iconeSenhaOff";
+    inputsenha.type = "password";
+  }
+}

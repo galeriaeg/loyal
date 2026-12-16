@@ -22,5 +22,9 @@ document.getElementById("form-senha").addEventListener("submit", async (e) => {
 
   if (data.sucesso) {
     window.location.href = "./painel";
+  } else {
+    // Se retornar Erro limpa os campos
+    document.getElementById("senhaNovamente").value = "";
+    document.getElementById("senha").value = "";
   }
 });

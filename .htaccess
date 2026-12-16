@@ -15,6 +15,7 @@ RewriteRule ^logout/?$ logout.php [NC,L]
 RewriteRule ^recuperar-senha/?$ recuperar-senha.php [NC,L]
 RewriteRule ^cadastro/?$ cadastro.php [NC,L]
 RewriteRule ^cadastra-cliente/?$ cadastra-cliente.php [NC,L]
+RewriteRule ^cadastro-confirma/?$ cadastra-confirma.php [NC,L]
 
 ### PAGINAS PRIVADAS
 

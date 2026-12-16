@@ -63,13 +63,13 @@ if ($tokenBanco && hash_equals($tokenBanco, $token)) {
 
         const sucesso = true;
         if (<?php echo $sucesso ?> == sucesso) {
-          alert.className = "alertSucesso";
-          text.textContent = "E-mail validado com sucesso.";
+          alert.className = "alertSucess";
+          text.innerHTML = "&#10004; E-mail validado com sucesso.";
           console.log('true');
 
         } else {
           alert.className = "alertErro";
-          text.textContent = "Token inválido ou já utilizado.";
+          text.innerHTML = "&#128938; Token inválido ou já utilizado.";
           console.log('false');
 
         }

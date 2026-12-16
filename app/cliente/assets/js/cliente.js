@@ -127,3 +127,13 @@ function addMaskTel(input) {
   const v = input.value.replace(/\D/g, "").slice(0, 11);
   input.value = v.replace(/^(\d{2})(\d)/, "$1-$2");
 }
+
+// CONVERTE NOME PARA MAIUSCULO
+function UpCase() {
+  const nome = document.getElementById("nome");
+  if (!nome) return;
+
+  nome.addEventListener("input", function () {
+    this.value = this.value.toUpperCase();
+  });
+}

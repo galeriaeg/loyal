@@ -92,6 +92,7 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
     document.addEventListener("DOMContentLoaded", async () => {
       const cliente = await buscarCliente();
       exibeClienteEmPerfil(cliente);
+      UpCase();
     });
   </script>
 </body>

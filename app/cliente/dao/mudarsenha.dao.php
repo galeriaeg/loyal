@@ -7,7 +7,7 @@ $id = (int) ($_SESSION['idUsuarioLogado'] ?? 0);
 $senha = $_POST["senha"] ?? "";
 $senhaNovamente = $_POST["senhaNovamente"] ?? "";
 
-if (!$id || !$senha || $senha !== $senhaNovamente) {
+if (!$id || !$senha || $senha !== $senhaNovamente || mb_strlen($senha, "UTF-8") < 8) {
   echo json_encode(["sucesso" => false]);
   exit;
 }

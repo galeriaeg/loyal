@@ -28,9 +28,10 @@
         </div>
         <div class="col12 mb">
           <label for="senha">Senha</label>
+          <img src="./assets/img/icon-senha-off.png" class="icon-pass" id="icon-pass" onclick="mostrarEscondeSenha()" alt="iconeSenhaOff" />
           <input type="password" id="senha" required name="senha" class="input" />
         </div>
-        <div class="col12 mb"><input class="button" type="submit" value="ENVIAR" /></div>
+        <div class="col12 mb"><input class="button" type="submit" id="botao" value="ENVIAR" /></div>
       </form>
 
     </main>

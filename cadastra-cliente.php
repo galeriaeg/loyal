@@ -6,9 +6,10 @@ require_once __DIR__ . '/config/conexao.php';
 $nome  = trim($_POST["nome"] ?? "");
 $email = trim($_POST["email"] ?? "");
 $senha = $_POST["senha"] ?? "";
+$nome = mb_strtoupper(trim($nome), 'UTF-8');
 
 // Valida dados
-if (!$nome || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($senha) < 6) {
+if (!$nome || !filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($senha, "UTF-8") < 8) {
   echo json_encode(["sucesso" => false, "mensagem" => "Dados inválidos."]);
   exit;
 }
@@ -52,7 +53,7 @@ $tokenHash = "";
 if ($okCliente) {
   $tokenHash = sha1(random_bytes(32)); // 64 caracteres hexadecimais aleatórios
   $hoje = date('d/m/Y H:i:s');
-  $stmt = $conn->prepare("INSERT INTO t_token (idusuario, token, dttoken, dtvalidacao, ativo) VALUES (?, ?, ?, ?, 'NAO')");
+  $stmt = $conn->prepare("INSERT INTO t_token (idusuario, token, dttoken, dtativacao, ativo) VALUES (?, ?, ?, '', 'NAO')");
   $stmt->bind_param("iss", $idUsuario, $tokenHash, $hoje);
   $ok = $stmt->execute();
   $stmt->close();
