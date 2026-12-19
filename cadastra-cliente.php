@@ -79,7 +79,7 @@ if ($okCliente) {
 
 
 
-//===== ENVIA EMAIL COM TOKEN ====
+//===== ENVIA EMAIL COM TOKEN DESENV ====
 if ($okCliente && $idUsuario > 0) {
 
   $config = require __DIR__ . '/config/config.smtp.php';
@@ -91,7 +91,7 @@ if ($okCliente && $idUsuario > 0) {
   $link = "http://localhost/loyal/validar-token.php?tkn=" . $tokenHash;
   $assunto = "Bem vindo ao MyMenu";
   $body = "
-    <h2>Bem-vindo ao MyMenu!</h2>
+    <h2>Bem-vindo ao lOYAL!</h2>
     <p>Para concluir o seu cadastro, clique no botão abaixo para validar o seu e-mail.</p>
     <p><a href='$link'>Validar</a></p>
   ";

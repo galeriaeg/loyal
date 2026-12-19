@@ -14,6 +14,6 @@ header("Cache-Control: post-check=0, pre-check=0", false);
 header("Pragma: no-cache");
 
 // Redireciona de forma nativa e segura para a index
-header("Location: login");
+header("Location: ../login");
 //Garante que o script pare de ser executado aqui
 exit();

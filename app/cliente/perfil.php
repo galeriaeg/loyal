@@ -8,12 +8,12 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="app/cliente/assets/css/reset.css" />
-  <link rel="stylesheet" href="app/cliente/assets/css/cliente.style.css" />
+  <link rel="stylesheet" href="./assets/css/reset.css" />
+  <link rel="stylesheet" href="./assets/css/cliente.style.css" />
   <link rel="stylesheet" href="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.css" />
-  <script src="app/cliente/assets/js/cliente.js"></script>
-  <script src="app/cliente/assets/js/salvarcliente.js"></script>
-  <script src="app/cliente/assets/js/removerfoto.js"></script>
+  <script src="./assets/js/cliente.js"></script>
+  <script src="./assets/js/salvarcliente.js"></script>
+  <script src="./assets/js/removerfoto.js"></script>
   <title>Loyal</title>
 </head>
 
@@ -23,12 +23,12 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
 
     <header class="coltop">
       <h4 id="estab-nome"></h4>
-      <img src="app/cliente/assets/img/btn-bars-mob.png" class="btn-menu" id="btnmenu" onclick="expandirMenu();" alt="btn-menu" />
+      <img src="./assets/img/btn-bars-mob.png" class="btn-menu" id="btnmenu" onclick="expandirMenu();" alt="btn-menu" />
     </header>
 
     <nav id="menu-modal" style="display: none;" class="modalmenu"></nav>
     <script>
-      fetch("app/cliente/components/menu.php")
+      fetch("./components/menu.php")
         .then(r => r.text())
         .then(html => {
           document.getElementById("menu-modal").innerHTML = html;
@@ -50,7 +50,7 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
             <input type="text" required class="input mb-p" id="nome" name="nome" value="" />
 
             <label for="email">E-mail</label>
-            <input type="email" required class="input mb-p" id="email" name="email" value="" />
+            <input type="email" required disabled readonly class="input mb-p" id="email" name="email" value="" />
 
             <label for="cel">Celular</label>
             <input type="text" id="cel" required class="input mb-p" maxlength="12" onkeyup="addMaskTel(this)" placeholder="00-000000000" name="cel" value="" />
@@ -86,8 +86,8 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
   </div>
 
   <script src="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.js"></script>
-  <script src="app/cliente/assets/js/buscarestabelecimento.js"></script>
-  <script src="app/cliente/assets/js/buscarcliente.js"></script>
+  <script src="./assets/js/buscarestabelecimento.js"></script>
+  <script src="./assets/js/buscarcliente.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       const cliente = await buscarCliente();

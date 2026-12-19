@@ -4,7 +4,7 @@ require_once dirname(__DIR__, 3) . '/config/conexao.php';
 
 $id    = (int) ($_SESSION['idUsuarioLogado'] ?? 0);
 $nome  = trim($_POST['nome'] ?? '');
-$email = trim($_POST['email'] ?? '');
+//$email = trim($_POST['email'] ?? '');
 $cel   = trim($_POST['cel'] ?? '');
 $arq   = $_FILES['anexopre'] ?? null;
 $foto  = null;
@@ -24,22 +24,23 @@ if ($arq && $arq['error'] !== UPLOAD_ERR_NO_FILE) {
     exit();
   }
 
+  // FORMATAR NOME DO ANEXO
   $foto = 'u-' . $id . '-' . bin2hex(random_bytes(6)) . '.' . $ext;
   move_uploaded_file($arq['tmp_name'], __DIR__ . '/../files/' . $foto);
 }
 
 // COALESCE: sem foto nova, mantém a atual
-$stmt = mysqli_prepare($conn, "UPDATE t_cliente SET nome = ?, email = ?, cel = ?, foto = COALESCE(?, foto) WHERE idusuario = ?");
-mysqli_stmt_bind_param($stmt, "ssssi", $nome, $email, $cel, $foto, $id);
+$stmt = mysqli_prepare($conn, "UPDATE t_cliente SET nome = ?, cel = ?, foto = COALESCE(?, foto) WHERE idusuario = ?");
+mysqli_stmt_bind_param($stmt, "sssi", $nome, $cel, $foto, $id);
 $ok = mysqli_stmt_execute($stmt);
 
 // se atualizou t_cliente, atualiza o email em t_usuario
-if ($ok) {
+/*if ($ok) {
   $stmtUsuario = mysqli_prepare($conn, "UPDATE t_usuario SET email = ? WHERE id = ?");
   mysqli_stmt_bind_param($stmtUsuario, "si", $email, $id);
   $ok = mysqli_stmt_execute($stmtUsuario);
   mysqli_stmt_close($stmtUsuario);
-}
+}*/
 
 
 echo json_encode(['sucesso' => $ok, 'foto' => $foto]);

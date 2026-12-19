@@ -8,9 +8,9 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="app/cliente/assets/css/reset.css" />
-  <link rel="stylesheet" href="app/cliente/assets/css/cliente.style.css" />
-  <script src="app/cliente/assets/js/cliente.js"></script>
+  <link rel="stylesheet" href="./assets/css/reset.css" />
+  <link rel="stylesheet" href="./assets/css/cliente.style.css" />
+  <script src="./assets/js/cliente.js"></script>
   <title>Loyal</title>
 </head>
 
@@ -20,12 +20,12 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
 
     <header class="coltop">
       <h4 id="estab-nome"></h4>
-      <img src="app/cliente/assets/img/btn-bars-mob.png" class="btn-menu" id="btnmenu" onclick="expandirMenu();" alt="btn-menu" />
+      <img src="./assets/img/btn-bars-mob.png" class="btn-menu" id="btnmenu" onclick="expandirMenu();" alt="btn-menu" />
     </header>
 
     <nav id="menu-modal" style="display: none;" class="modalmenu"></nav>
     <script>
-      fetch("app/cliente/components/menu.php")
+      fetch("./components/menu.php")
         .then(r => r.text())
         .then(html => {
           document.getElementById("menu-modal").innerHTML = html;
@@ -63,8 +63,8 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
   </div>
 
   <script src="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.js"></script>
-  <script src="app/cliente/assets/js/buscarestabelecimento.js"></script>
-  <script src="app/cliente/assets/js/mudarsenha.js"></script>
+  <script src="./assets/js/buscarestabelecimento.js"></script>
+  <script src="./assets/js/mudarsenha.js"></script>
 </body>
 
 </html>

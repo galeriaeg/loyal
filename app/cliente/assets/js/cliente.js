@@ -21,10 +21,10 @@ function expandirMenu() {
   if (!el) return;
   if (el.style.display === "none") {
     el.style.display = "block";
-    btmenu.src = "app/cliente/assets/img/btn-close-mob.png";
+    btmenu.src = "./assets/img/btn-close-mob.png";
   } else {
     el.style.display = "none";
-    btmenu.src = "app/cliente/assets/img/btn-bars-mob.png";
+    btmenu.src = "./assets/img/btn-bars-mob.png";
   }
 }
 

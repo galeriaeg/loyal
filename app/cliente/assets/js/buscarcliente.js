@@ -1,6 +1,6 @@
 //==== BUSCAR CLIENTE ====
 async function buscarCliente() {
-  const resp = await fetch("/loyal/app/cliente/dao/buscarcliente.dao.php");
+  const resp = await fetch("dao/buscarcliente.dao.php");
   const data = await resp.json();
 
   if (!data.sucesso) {
@@ -29,8 +29,8 @@ async function exibeClienteEmPainel() {
   if (!img) return;
   const foto = (cliente?.foto || "").trim();
   img.src = foto
-    ? `app/cliente/files/${foto}?t=${Date.now()}`
-    : "app/cliente/assets/img/no-user.png";
+    ? `./files/${foto}?t=${Date.now()}`
+    : "./assets/img/no-user.png";
 }
 
 //==== EXIBE PERFIL DO CLIENTE ====
@@ -55,8 +55,8 @@ function exibeClienteEmPerfil(cliente) {
 
   if (img) {
     img.src = foto
-      ? `app/cliente/files/${foto}?t=${Date.now()}`
-      : "app/cliente/assets/img/no-user.png";
+      ? `./files/${foto}?t=${Date.now()}`
+      : "./assets/img/no-user.png";
   }
 
   if (foto) {

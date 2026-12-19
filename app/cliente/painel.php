@@ -8,9 +8,9 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="app/cliente/assets/css/reset.css" />
-  <link rel="stylesheet" href="app/cliente/assets/css/cliente.style.css" />
-  <script src="app/cliente/assets/js/cliente.js"></script>
+  <link rel="stylesheet" href="./assets/css/reset.css" />
+  <link rel="stylesheet" href="./assets/css/cliente.style.css" />
+  <script src="./assets/js/cliente.js"></script>
   <title>Loyal</title>
 </head>
 
@@ -20,12 +20,12 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
 
     <header class="coltop">
       <h4 id="estab-nome"></h4>
-      <img src="app/cliente/assets/img/btn-bars-mob.png" class="btn-menu" id="btnmenu" onclick="expandirMenu();" alt="btn-menu" />
+      <img src="./assets/img/btn-bars-mob.png" class="btn-menu" id="btnmenu" onclick="expandirMenu();" alt="btn-menu" />
     </header>
 
     <nav id="menu-modal" style="display: none;" class="modalmenu"></nav>
     <script>
-      fetch("app/cliente/components/menu.php")
+      fetch("./components/menu.php")
         .then(r => r.text())
         .then(html => {
           document.getElementById("menu-modal").innerHTML = html;
@@ -56,7 +56,7 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
         <div class="card" onclick="expandirCartao();" style="cursor:pointer;">
           <div style="cursor:pointer;display: flex; align-items: center;justify-content: space-between;">
             <h5><strong>Cartão fidelidade:</strong></h5>
-            <img src="app/cliente/assets/img/seta.svg" alt="seta" id="icon" class="icon-arrow" />
+            <img src="./assets/img/seta.svg" alt="seta" id="icon" class="icon-arrow" />
           </div>
 
           <!-- dias -->
@@ -79,9 +79,9 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
       <!-- CARD PREMIO -->
       <section class="col12 mt" style="display: none;">
         <div class="card-premio">
-          <img src="app/cliente/assets/img/icon-premio.png" class="icon-premio" alt="premio" />
+          <img src="./assets/img/icon-premio.png" class="icon-premio" alt="premio" />
           PRÊMIO ADQUIRIDO
-          <img src="app/cliente/assets/img/icon-premio.png" style="transform: scaleX(-1);" class="icon-premio" alt="premio" />
+          <img src="./assets/img/icon-premio.png" style="transform: scaleX(-1);" class="icon-premio" alt="premio" />
         </div>
       </section>
 
@@ -94,16 +94,16 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
 
   </div>
 
-  <script src="app/cliente/assets/js/buscarestabelecimento.js"></script>
-  <script src="app/cliente/assets/js/buscarcliente.js"></script>
+  <script src="./assets/js/buscarestabelecimento.js"></script>
+  <script src="./assets/js/buscarcliente.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       const cliente = await buscarCliente();
       exibeClienteEmPainel(cliente);
     });
   </script>
-  <script src="/loyal/app/cliente/assets/js/solicitarvalidacao.js"></script>
-  <script src="/loyal/app/cliente/assets/js/buscarcartao.js"></script>
+  <script src="./assets/js/solicitarvalidacao.js"></script>
+  <script src="./assets/js/buscarcartao.js"></script>
 </body>
 
 </html>

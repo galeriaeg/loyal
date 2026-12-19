@@ -1,5 +1,5 @@
 async function buscarCartao() {
-  const resp = await fetch("/loyal/app/cliente/dao/buscarcartao.dao.php");
+  const resp = await fetch("./dao/buscarcartao.dao.php");
   const data = await resp.json();
 
   console.log("data completo:", data);
@@ -11,7 +11,7 @@ async function buscarCartao() {
   const dtinicio = document.getElementById("dtinicio");
   const dtfim = document.getElementById("dtfim");
   const icone =
-    "<img src='app/cliente/assets/img/icon-aleta.png' alt='alert' style='margin-right:5px' />";
+    "<img src='./assets/img/icon-aleta.png' alt='alert' style='margin-right:5px' />";
 
   const dias = document.getElementById("diascartao");
   dias.innerHTML = "";

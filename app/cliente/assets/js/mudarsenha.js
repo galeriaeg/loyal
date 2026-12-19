@@ -18,7 +18,11 @@ document.getElementById("form-senha").addEventListener("submit", async (e) => {
 
   const data = await res.json();
   console.log("Senhas alterada.");
-  alert(data.sucesso ? "Senha alterada!" : "Erro ao alterar senha.");
+  alert(
+    data.sucesso
+      ? "Senha alterada!"
+      : "A senha deve ter no mínimo 8 caracteres.",
+  );
 
   if (data.sucesso) {
     window.location.href = "./painel";

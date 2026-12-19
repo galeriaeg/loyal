@@ -11,8 +11,8 @@ session_start();
 if (!isset($_SESSION['idUsuarioLogado']) || !isset($_SESSION['tipoUsuarioLogado'])) {
   session_unset();
   session_destroy();
-  header("Location: ./login?aut=erro");
+  header("Location: ../../login?aut=erro");
   exit();
 } else {
-  //echo "conectado";
+  //echo "sessao ativa";
 }
