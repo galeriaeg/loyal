@@ -11,7 +11,7 @@ document.getElementById("form-senha").addEventListener("submit", async (e) => {
     return alert("As senhas não conferem.");
   }
 
-  const res = await fetch("/loyal/app/cliente/dao/mudarsenha.dao.php", {
+  const res = await fetch("./dao/mudarsenha.dao.php", {
     method: "POST",
     body: new FormData(e.target),
   });

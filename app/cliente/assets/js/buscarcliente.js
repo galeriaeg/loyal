@@ -1,6 +1,6 @@
 //==== BUSCAR CLIENTE ====
 async function buscarCliente() {
-  const resp = await fetch("dao/buscarcliente.dao.php");
+  const resp = await fetch("./dao/buscarcliente.dao.php");
   const data = await resp.json();
 
   if (!data.sucesso) {

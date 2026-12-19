@@ -113,11 +113,11 @@ function resetarAnexo(inputId, previewId) {
 }
 
 function consumoVoltar() {
-  window.location.href = "/loyal/painel";
+  window.location.href = "./painel";
 }
 
 function mudarsenhaVoltar() {
-  window.location.href = "/loyal/painel";
+  window.location.href = "./painel";
 }
 
 // ADD MASCARA TELEFONE

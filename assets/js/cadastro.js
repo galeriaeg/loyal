@@ -1,54 +1,37 @@
 document.addEventListener("DOMContentLoaded", function () {
   const form = document.getElementById("formCadastro");
-  if (!form) return;
+  const botao = document.getElementById("botao");
 
-  const botao = form.querySelector(
-    'input[type="submit"], button[type="submit"]',
-  );
-
-  // Guarda o texto original do botão para restaurar se precisar
-  const textoOriginal = botao
-    ? botao.tagName === "INPUT"
-      ? botao.value
-      : botao.textContent
-    : "";
-
-  function setBotaoAguarde(aguardando) {
-    if (!botao) return;
-    botao.disabled = aguardando;
-
-    const novoTexto = aguardando ? "Aguarde..." : textoOriginal;
-    if (botao.tagName === "INPUT") {
-      botao.value = novoTexto;
-    } else {
-      botao.textContent = novoTexto;
-    }
-  }
-
-  form.addEventListener("submit", function (e) {
+  form.addEventListener("submit", async function (e) {
     e.preventDefault();
-    setBotaoAguarde(true);
 
-    fetch(form.action, {
-      method: form.method || "POST",
-      body: new FormData(form),
-    })
-      .then((res) => res.json())
-      .then((resposta) => {
-        if (resposta.sucesso === true) {
-          //alert(resposta.mensagem); //Mensagem vem do back
-          console.log(resposta.mensagem); // sucesso: só no console
-          form.reset();
-          window.location.href = "./cadastro-confirma";
-        } else {
-          alert(resposta.mensagem); // erro: exibe na tela
-          setBotaoAguarde(false);
-        }
-      })
-      .catch(() => {
-        alert("Erro ao cadastrar.");
-        setBotaoAguarde(false);
+    botao.disabled = true;
+    botao.value = "Aguarde...";
+
+    try {
+      const resp = await fetch("cadastra-cliente.php", {
+        method: "POST",
+        body: new FormData(form),
       });
+
+      const data = await resp.json();
+
+      if (data.sucesso) {
+        alert(data.mensagem);
+        form.reset();
+        window.location.href = "./cadastro-confirma";
+      } else {
+        alert(data.mensagem);
+        botao.disabled = false;
+        botao.value = "ENVIAR";
+      }
+    } catch (erro) {
+      console.error(erro);
+      alert("Erro ao cadastrar. Tente novamente.");
+
+      botao.disabled = false;
+      botao.value = "ENVIAR";
+    }
   });
 });
 

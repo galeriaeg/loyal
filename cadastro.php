@@ -17,7 +17,7 @@
     </header>
     <main>
 
-      <form action="cadastra-cliente" id="formCadastro" method="POST">
+      <form action="" id="formCadastro" method="POST">
         <div class="col12 mb">
           <label for="nome">Nome</label>
           <input type="text" id="nome" required name="nome" class="input" />

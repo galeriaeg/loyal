@@ -1,7 +1,5 @@
 async function carregarEstabelecimento() {
-  const resp = await fetch(
-    "/loyal/app/cliente/dao/buscarestabelecimento.dao.php",
-  );
+  const resp = await fetch("./dao/buscarestabelecimento.dao.php");
   const data = await resp.json();
 
   if (!data.sucesso) {

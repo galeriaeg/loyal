@@ -14,26 +14,24 @@ async function buscarConsumo() {
     diaNum < 1 ||
     diaNum > 31
   ) {
-    alert("Dia inválido.");
-    location.href = "/loyal/painel";
+    alert("Erro inesperado.");
+    location.href = "../logout";
     return null;
   }
 
-  const resp = await fetch(
-    "/loyal/app/cliente/dao/buscarconsumo.dao.php?id=" + id,
-  );
+  const resp = await fetch("./dao/buscarconsumo.dao.php?id=" + id);
   const data = await resp.json();
   console.log(data);
 
   if (!data.sucesso) {
     alert("Consumo não encontrado.");
-    location.href = "/loyal/painel";
+    location.href = "./painel";
     return null;
   }
 
   if (!data.consumo.nomevalidador || data.consumo.status != "VALIDADO") {
     alert("Consumo não validado.");
-    location.href = "/loyal/painel";
+    location.href = "./painel";
     return null;
   }
 
@@ -72,11 +70,4 @@ async function exibeConsumo() {
   setText("statusconsumo", consumo.status);
   setText("nomevalidador", consumo.nomevalidador);
   setText("diaconsumo", consumo.dia);
-  /*
-  setText("idconsumo", consumo.id);
-  setText("dtconsumo", formataData(consumo.dtconsumo));
-  setText("dtvalidacao", formataData(consumo.dtvalidacao));
-  setText("tipoconsumo", consumo.tipo);
-  setText("statusconsumo", consumo.status);
-  */
 }

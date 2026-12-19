@@ -66,7 +66,7 @@ document.addEventListener("DOMContentLoaded", buscarCartao);
 // CONSULTA CONSUMO
 function abreConsumo(id, dia) {
   if (!id) return;
-  window.location.href = "/loyal/consumo?id=" + id + "&dia=" + dia;
+  window.location.href = "./consumo?id=" + id + "&dia=" + dia;
 }
 /*
 function abreConsumo(el) {

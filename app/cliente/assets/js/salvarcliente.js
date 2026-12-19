@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
 
     try {
-      const resp = await fetch("/loyal/app/cliente/dao/salvarcliente.dao.php", {
+      const resp = await fetch("./dao/salvarcliente.dao.php", {
         method: "POST",
         body: new FormData(form),
         headers: {
