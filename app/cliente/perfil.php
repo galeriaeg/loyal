@@ -85,7 +85,10 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
 
               <div id="bloco-foto-bd" class="bloco-foto-bd">
                 <img src="" alt="anexobd" id="anexobd" class="imganexo" />
-                <button type="button" class="button-p" id="btn-remover-foto" onclick="removerFotoCliente()">&#128938; Remover</button>
+                <button type="button" class="button-p flex" id="btn-remover-foto" onclick="removerFotoCliente()">
+                  <img src="./assets/img/icon-excluir.webp" alt="icone excluir" style="margin-right:5px;" />
+                  Remover
+                </button>
               </div>
 
               <input type="file" id="anexo" class="input" name="anexopre" accept="image/*" onchange="iniciarCrop(this, 'preview')" />
