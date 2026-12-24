@@ -42,8 +42,9 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
       <form action="" id="form-cliente" method="POST" enctype="multipart/form-data">
 
         <section class="col12 mb mt">
-          <div class="card">
 
+          <!--CARD DADOS USUARIO -->
+          <div class="card">
             <h5 class="mb"><strong class="">Perfil:</strong></h5>
 
             <label for="nome">Nome</label>
@@ -54,31 +55,10 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
 
             <label for="cel">Celular</label>
             <input type="text" id="cel" required class="input mb-p" maxlength="12" onkeyup="addMaskTel(this)" placeholder="00-000000000" name="cel" value="" />
-
-            <!-- label for="anexo">Foto</label>
-            <div id="area-foto" required class="area-foto">
-
-              <div id="bloco-foto-bd" class="bloco-foto-bd">
-                <img src="" alt="anexobd" id="anexobd" class="imganexo" />
-                <button type="button" class="button-p" id="btn-remover-foto" onclick="removerFotoCliente()">&#128938; Remover</button>
-              </div>
-
-              <input type="file" id="anexo" class="input" name="anexopre" accept="image/*" onchange="iniciarCrop(this, 'preview')" />
-              <button type="button" class="button-p mt-p" id="btn-cortar" onclick="aplicarCrop('anexo', 'preview')" style="display: none;">&#9984; Cortar Imagem</button>
-              <button type="button" class="button-p mt-p" id="btn-reset" onclick="resetarAnexo('anexo', 'preview')" style="display: none;">Limpar</button>
-              <div class="mt-p" style="background-color: #eee;">
-                <img id="preview" style="display: none; margin: 0 auto; max-width: 200px;" />
-              </div>
-
-            </div>
-            <input type="hidden" name="id" id="id" value="" />
-            <input type="hidden" name="foto" id="foto" value="" /-->
-
           </div>
 
-
+          <!--CARD ANEXO -->
           <div class="card mt">
-
             <h5 class="mb"><strong class="">Anexo:</strong></h5>
             <label for="anexo">Foto</label>
             <div id="area-foto" required class="area-foto">
@@ -101,7 +81,6 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
             </div>
             <input type="hidden" name="id" id="id" value="" />
             <input type="hidden" name="foto" id="foto" value="" />
-
           </div>
 
 
