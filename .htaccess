@@ -1,6 +1,11 @@
-Options +FollowSymlinks
-RewriteEngine on
-#RewriteBase /loyal/
+Options +FollowSymlinks -Indexes
+RewriteEngine On
+
+### SEGURANÇA ###
+# Bloqueia acesso direto a uma pasta interna específica (ex.: loyal)
+RewriteEngine On
+RewriteRule ^loyal/assets/ - [F,L]
+
 
 ### PAGINAS PUBLICAS
 

@@ -50,13 +50,11 @@ async function buscarCartao() {
     const idPendente = consumosPendentes[i - 1 - consumosValidados.length];
 
     if (idValidado) {
-      dias.innerHTML += `<div onclick="abreConsumo(${Number(idValidado)}, ${i});" class="item-box validado">${i}</div>`;
+      dias.innerHTML += `<div onclick="abreConsumo(${Number(idValidado)}, ${i});" title="Consultar" class="item-box validado">${i}</div>`;
     } else if (idPendente) {
       dias.innerHTML += `<div class="item-box pendente">${i}</div>`;
-      //dias.innerHTML += `<div onclick="abreConsumo();" class="item-box pendente">${i}</div>`;
     } else {
       dias.innerHTML += `<div class="item-box">${i}</div>`;
-      //dias.innerHTML += `<div onclick="solicitarValidacao(${Number(cartao.id)});" class="item-box">${i}</div>`;
     }
   }
 }

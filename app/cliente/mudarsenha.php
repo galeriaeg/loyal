@@ -55,7 +55,9 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
 
         <div class="col12 mt">
           <input class="button mb" type="submit" value="Salvar" />
-          <button type="button" class="buttonSec" onclick="mudarsenhaVoltar();">&#129128; Voltar</button>
+          <button type="button" class="buttonSec" onclick="mudarsenhaVoltar();">
+            <img src="./assets/img/icon-back.webp" class="icon-back" alt="back" /> Voltar
+          </button>
         </div>
 
       </form>

@@ -33,8 +33,9 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
 
     <main class="colmain">
 
-      <section class="col12 mb mt">
+      <section class="col12 mb mt flex">
         <span class="box-dia" id="diaconsumo"></span>
+        <img src="./assets/img/icon-consumo-ok.png" alt="icone consumo" class="ml" />
       </section>
 
       <!-- CONSUMO -->
@@ -63,7 +64,9 @@ $usuarioLogado = $_SESSION["idUsuarioLogado"];
       </section>
 
       <div class="col12 mt">
-        <button class="buttonSec" onclick="consumoVoltar();">&#129128; Voltar</button>
+        <button type="button" onclick="consumoVoltar();" class="buttonSec" onclick="mudarsenhaVoltar();">
+          <img src="./assets/img/icon-back.webp" class="icon-back" alt="back" /> Voltar
+        </button>
       </div>
 
     </main>
