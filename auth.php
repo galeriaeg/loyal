@@ -38,7 +38,7 @@ if ($user && hash_equals($user['senha'], sha1($senha))) {
   $_SESSION["tipoUsuarioLogado"] = $user['tipo'];
 
   if ($_SESSION["tipoUsuarioLogado"] == 2) {
-    header("Location: /loyal/painel");
+    header("Location: ./app/cliente/painel");
     exit();
   } else {
     header("Location: app/estabelecimento/painel");

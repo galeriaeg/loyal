@@ -12,7 +12,7 @@ body {
 }
 
 h1 {
-  font-size: 1.6rem !important;
+  font-size: 1.5rem !important;
   text-align: center;
   color: var(--cor-simples);
 }
@@ -29,7 +29,7 @@ h5 {
 }
 
 label {
-  font-size: 14px !important;
+  font-size: 0.8rem !important;
   color: #999;
   margin-bottom: 5px;
   display: block;
@@ -95,14 +95,14 @@ label {
   border: #00ba06 0 solid;
   display: block;
   margin: 0 auto;
-  padding: 20px;
+  padding: 30px 20px;
   box-sizing: border-box;
 }
 
 /******** ESTRUTURA RESPONSIVA *********/
 .col12 {
   width: 100%;
-  display: block;
+  display: inline-block;
   box-sizing: border-box;
   border: 0 solid #ccc;
 }
@@ -124,4 +124,53 @@ label {
   width: 100px;
   display: block;
   margin: 0 auto;
+}
+
+.icon-pass {
+  margin-bottom: -29px;
+  display: block;
+  z-index: 10;
+  position: relative;
+  float: right;
+  margin-top: 8px;
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+/******** ALERTAS *********/
+
+.alertErro {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #ffd5d5;
+  border: 1px solid #ffb8b8;
+  border-radius: 5px;
+  color: #eb0000;
+  padding: 10px;
+  margin: 20px 0;
+  font-size: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.alertErro span {
+  cursor: pointer;
+}
+
+.alertSucess {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #cdffce;
+  border: 1px solid #bad3ba;
+  border-radius: 5px;
+  color: #4f6f50;
+  padding: 10px;
+  margin: 20px 0;
+  font-size: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.alertInfo {
 }

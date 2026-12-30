@@ -11,8 +11,9 @@ function posSalvarCliente(data) {
     }
   }
 
-  if (typeof mostrarAlerta === "function") {
-    mostrarAlerta();
+  if (data.sucesso) {
+    alert("Cliente salvo com sucesso.");
+    window.location.href = "./perfil";
   } else if (data.mensagem) {
     alert(data.mensagem);
   }
@@ -26,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
 
     try {
-      const resp = await fetch("/loyal/app/cliente/dao/salvarcliente.dao.php", {
+      const resp = await fetch("./dao/salvarcliente.dao.php", {
         method: "POST",
         body: new FormData(form),
         headers: {

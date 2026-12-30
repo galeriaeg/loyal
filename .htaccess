@@ -1,11 +1,11 @@
-Options +FollowSymlinks
-RewriteEngine on
-RewriteCond %{http_host} ^dominio.com [NC]
-RewriteRule ^(.\*)$ http://www.multprivate.com.br/$1 [R=301,L]
+Options +FollowSymlinks -Indexes
+RewriteEngine On
 
-#RewriteEngine On
-#RewriteCond %{SCRIPT_FILENAME} !-f
-#RewriteCond %{SCRIPT_FILENAME} !-d
+### SEGURANÇA ###
+# Bloqueia acesso direto a uma pasta interna específica (ex.: loyal)
+RewriteEngine On
+RewriteRule ^loyal/assets/ - [F,L]
+
 
 ### PAGINAS PUBLICAS
 
@@ -13,20 +13,20 @@ RewriteRule ^login/?$ index.php [NC,L]
 RewriteRule ^auth/?$ auth.php [NC,L]
 RewriteRule ^logout/?$ logout.php [NC,L]
 RewriteRule ^recuperar-senha/?$ recuperar-senha.php [NC,L]
+RewriteRule ^cadastro/?$ cadastro.php [NC,L]
+RewriteRule ^cadastra-cliente/?$ cadastra-cliente.php [NC,L]
+RewriteRule ^cadastro-confirma/?$ cadastra-confirma.php [NC,L]
 
-### PAGINAS PRIVADAS
+### ROTAS CURTAS -> CAMINHO REAL (redireciona e muda a URL)
 
-RewriteRule ^painel/?$ app/cliente/painel.php [NC,L]
-RewriteRule ^perfil/?$ app/cliente/perfil.php [NC,L]
-RewriteRule ^produtos-linha/?$ pages/produtos-linha.php [NC,L]
-RewriteRule ^produtos-mod/?$ pages/produtos-mod.php [NC,L]
-RewriteRule ^busca/?$ pages/busca.php [NC,L]
-RewriteRule ^novidades/?$ pages/novidades.php [NC,L]
-RewriteRule ^novidade/?$ pages/novidade.php [NC,L]
-RewriteRule ^eventos/?$ pages/eventos.php [NC,L]
-RewriteRule ^contatos/?$ pages/contatos.php [NC,L]
-RewriteRule ^contato/?$ pages/contato.php [NC,L]
-RewriteRule ^envia-contato/?$ pages/envia_contato.php [NC,L]
-RewriteRule ^clientes/?$ pages/clientes.php [NC,L]
+RewriteRule ^painel/?$ app/cliente/painel [R=302,NC,L]
+RewriteRule ^perfil/?$ app/cliente/perfil [R=302,NC,L]
+RewriteRule ^consumo/?$ app/cliente/consumo [R=302,NC,L]
+RewriteRule ^mudarsenha/?$ app/cliente/mudarsenha [R=302,NC,L]
 
-#ErrorDocument 404 https://www.mid.med.br/website/404/
+### CAMINHO REAL SEM EXTENSÃO (ex.: /loyal/app/cliente/painel)
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+?)/?$ $1.php [L]

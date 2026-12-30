@@ -6,7 +6,7 @@ async function removerFotoCliente() {
   const fd = new FormData();
   fd.append("foto", fotocliente);
 
-  const resp = await fetch("/loyal/app/cliente/dao/removerfoto.dao.php", {
+  const resp = await fetch("./dao/removerfoto.dao.php", {
     method: "POST",
     body: fd,
   });

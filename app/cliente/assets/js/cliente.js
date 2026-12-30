@@ -14,19 +14,21 @@ function expandirCartao() {
   }
 }
 
+//Expandir menu
 function expandirMenu() {
   const el = document.getElementById("menu-modal");
   const btmenu = document.getElementById("btnmenu");
   if (!el) return;
   if (el.style.display === "none") {
     el.style.display = "block";
-    btmenu.src = "app/cliente/assets/img/btn-close-mob.png";
+    btmenu.src = "./assets/img/btn-close-mob.png";
   } else {
     el.style.display = "none";
-    btmenu.src = "app/cliente/assets/img/btn-bars-mob.png";
+    btmenu.src = "./assets/img/btn-bars-mob.png";
   }
 }
 
+//Mostrar preview do anexo
 function mostrarPreview(input, previewId) {
   const preview = document.getElementById(previewId);
   const file = input.files && input.files[0];
@@ -34,7 +36,7 @@ function mostrarPreview(input, previewId) {
   preview.style.display = file ? "block" : "none";
 }
 
-// CROP
+// Cortar anexo
 let cropper = null;
 function iniciarCrop(input, previewId) {
   const img = document.getElementById(previewId);
@@ -66,6 +68,7 @@ function iniciarCrop(input, previewId) {
   });
 }
 
+//Aplicar crop no preview
 function aplicarCrop(inputId, previewId) {
   if (!cropper) return;
 
@@ -90,6 +93,7 @@ function aplicarCrop(inputId, previewId) {
   });
 }
 
+//Limpar preview do anexo
 function resetarAnexo(inputId, previewId) {
   const input = document.getElementById(inputId);
   const img = document.getElementById(previewId);
@@ -108,29 +112,28 @@ function resetarAnexo(inputId, previewId) {
   if (btnReset) btnReset.style.display = "none";
 }
 
-// MOSTRA ALERTA APOS SALVAR
-function mostrarAlerta() {
-  alert("Salvo com sucesso.");
-  window.location.href = "./perfil";
+function consumoVoltar() {
+  window.location.href = "./painel";
 }
 
-//==== REMOVER FOTO ====
-/*
-async function removerFoto(foto) {
-  const fd = new FormData();
-  fd.append("foto", foto);
+function mudarsenhaVoltar() {
+  window.location.href = "./painel";
+}
 
-  const res = await fetch("app/cliente/dao/removerfoto.php", {
-    method: "POST",
-    body: fd,
+// ADD MASCARA TELEFONE
+function addMaskTel(input) {
+  if (!input) return;
+
+  const v = input.value.replace(/\D/g, "").slice(0, 11);
+  input.value = v.replace(/^(\d{2})(\d)/, "$1-$2");
+}
+
+// CONVERTE NOME PARA MAIUSCULO
+function UpCase() {
+  const nome = document.getElementById("nome");
+  if (!nome) return;
+
+  nome.addEventListener("input", function () {
+    this.value = this.value.toUpperCase();
   });
-  const data = await res.json();
-
-  console.log(data);
-
-  if (!data.sucesso) {
-    alert("Erro ao remover foto");
-    return;
-  }
 }
-  */
