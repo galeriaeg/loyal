@@ -8,6 +8,12 @@ mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 $nome  = mb_strtoupper(trim($_POST["nome"] ?? ""), "UTF-8");
 $email = mb_strtolower(trim($_POST["email"] ?? ""), "UTF-8");
 $senha = $_POST["senha"] ?? "";
+$paramUrl = $_POST["paramUrl"] ?? "";
+
+
+$param = base64_decode($paramUrl);
+$idEstabelecimento = explode('-', $param)[0]; // Pega ID do estabelecimento
+
 
 if (!$nome || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
   echo json_encode(["sucesso" => false, "mensagem" => "Dados inválidos."]);
@@ -23,12 +29,20 @@ try {
 
   // Verifica e-mail
   $stmt = $conn->prepare(
-    "SELECT email FROM t_usuario WHERE TRIM(email) = ?
-         UNION
-         SELECT email FROM t_cliente WHERE TRIM(email) = ?"
+    "SELECT u.email
+     FROM t_usuario u
+     WHERE TRIM(u.email) = ?
+       AND u.idestabelecimento = ?
+       AND EXISTS (
+           SELECT 1
+           FROM t_cliente c
+           WHERE TRIM(c.email) = TRIM(u.email)
+       )
+     LIMIT 1"
   );
 
-  $stmt->bind_param("ss", $email, $email);
+
+  $stmt->bind_param("si", $email, $idEstabelecimento);
   $stmt->execute();
   $stmt->store_result();
 
@@ -48,7 +62,7 @@ try {
 
   $stmt = $conn->prepare(
     "INSERT INTO t_usuario (email, senha, tipo, idestabelecimento, status)
-         VALUES (?, ?, 2, 1, 'INATIVO')"
+         VALUES (?, ?, 2, $idEstabelecimento, 'INATIVO')"
   );
 
   $stmt->bind_param("ss", $email, $hash);
@@ -80,23 +94,45 @@ try {
   $conn->commit();
 
   // Envia e-mail
+  /*
   $config = require __DIR__ . '/config/config.smtp.php';
-
   $link = "https://taglab.click/validar-token.php?tkn=" . urlencode($tokenHash);
-
   $assunto = "Bem-vindo ao LOYAL";
+  $body = "
+        <h2>Bem-vindo ao LOYAL!</h2>
+        <p>Para concluir seu cadastro, clique abaixo:</p>
+        <p><a href='$link'>Validar e-mail</a></p>
+    ";
+  $headers  = "MIME-Version: 1.0\r\n";
+  $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
+  $headers .= "From: {$config['de']}\r\n";
+  @mail($email, $assunto, $body, $headers);
+  */
+  // Fim email
 
+  #### envia email desenv #####
+  $config = require 'config/config.smtp.php';
+
+  $link = "http://localhost/loyal/validar-token?tkn=" . urlencode($tokenHash) . "&p=" . $paramUrl;
+  $assunto = "CADASTRO LOYAL TESTE";
   $body = "
         <h2>Bem-vindo ao LOYAL!</h2>
         <p>Para concluir seu cadastro, clique abaixo:</p>
         <p><a href='$link'>Validar e-mail</a></p>
     ";
 
+  ini_set('SMTP', $config['smtp_host']);
+  ini_set('smtp_port', $config['smtp_port']);
+  ini_set('sendmail_from', $config['de']);
+
   $headers  = "MIME-Version: 1.0\r\n";
   $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
   $headers .= "From: {$config['de']}\r\n";
-
   @mail($email, $assunto, $body, $headers);
+
+  #### desenv #####
+
+
 
   echo json_encode([
     "sucesso" => true,

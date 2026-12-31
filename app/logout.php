@@ -2,6 +2,10 @@
 //Inicia a sessão
 session_start();
 //Limpa todas as variáveis de sessão salvas
+
+// Pega Hash do estabelecimento
+$hashEstabelecimento = $_SESSION['hashEstabelecimento'];
+
 session_unset();
 //Destrói a sessão ativa no servidor
 session_destroy();
@@ -14,6 +18,6 @@ header("Cache-Control: post-check=0, pre-check=0", false);
 header("Pragma: no-cache");
 
 // Redireciona de forma nativa e segura para a index
-header("Location: ../login");
+header("Location: ../home?p=" . $hashEstabelecimento);
 //Garante que o script pare de ser executado aqui
 exit();

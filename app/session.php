@@ -14,5 +14,8 @@ if (!isset($_SESSION['idUsuarioLogado']) || !isset($_SESSION['tipoUsuarioLogado'
   header("Location: ../../login?aut=erro");
   exit();
 } else {
-  //echo "sessao ativa";
+  echo "sessao ativa";
+  //echo $_SESSION['idUsuarioLogado'];
+  //echo $_SESSION['idEstabelecimento'];
+  //echo $_SESSION['hashEstabelecimento'];
 }

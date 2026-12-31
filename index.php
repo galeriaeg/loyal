@@ -9,6 +9,9 @@
   <script src="./assets/js/login.js"></script>
   <title>Loyal</title>
   <?php
+  // Pega codigo base64 do estabelecimento
+  require_once __DIR__ . '/entidade-rotas.php';
+
   @$aut = $_GET['aut'];
   @$cadastro = $_GET['cadastro'];
   if ((!empty($aut)) && ($aut == 'false')) {
@@ -24,7 +27,7 @@
 
     <header>
       <div class="col12 mb">
-        <img src="assets/img/logo.png" alt="logo" class="logoEst" />
+        <img src="<?php echo $anexoEstabelecimento; ?>" alt="logo" width="<?php echo $tamAnexoEstabelecimento; ?>" class="logoEst" />
       </div>
       <h1 class="mb mt">Login</h1>
     </header>
@@ -54,6 +57,7 @@
           <label for="senha">Senha</label>
           <img src="./assets/img/icon-senha-off.png" class="icon-pass" id="icon-pass" onclick="mostrarEscondeSenha()" alt="iconeSenhaOff" />
           <input type="password" id="senha" required name="senha" class="input" />
+          <input type="hidden" id="entidade" required name="entidade" value="<?php echo  $param_url; ?>" class="input" />
         </div>
         <div class="col12 mb">
           <input class="button" type="submit" name="btnLogin" value="ENTRAR" />
